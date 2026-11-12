@@ -1,0 +1,16 @@
+# Dependencies & Build Output
+node_modules/
+dist/
+dist-ssr/
+
+# Local Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Logs & OS Files
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
