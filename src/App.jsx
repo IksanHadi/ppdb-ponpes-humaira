@@ -194,13 +194,13 @@ function Field({ label, placeholder, type = 'text', value, onChange, options, re
 
 function SectionTitle({ eyebrow, title, desc, action }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-      <div>
-        {eyebrow && <p className="mb-1 text-xs font-bold uppercase tracking-[.18em] text-brand-600">{eyebrow}</p>}
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900">{title}</h2>
-        {desc && <p className="mt-1.5 text-sm text-slate-500 max-w-2xl">{desc}</p>}
+    <div className="mb-5 sm:mb-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-end justify-between gap-3">
+      <div className="min-w-0">
+        {eyebrow && <p className="mb-1 text-[11px] sm:text-xs font-bold uppercase tracking-[.18em] text-brand-600">{eyebrow}</p>}
+        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 break-words">{title}</h2>
+        {desc && <p className="mt-1.5 text-xs sm:text-sm text-slate-500 max-w-2xl leading-relaxed">{desc}</p>}
       </div>
-      {action && <div className="no-print">{action}</div>}
+      {action && <div className="no-print w-full sm:w-auto">{action}</div>}
     </div>
   )
 }
@@ -334,21 +334,21 @@ function PublicLandingPage({ go }) {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
       {/* Top Banner Notice for Prototype Mode Switcher */}
-      <div className="bg-slate-900 px-4 py-2 text-center text-xs text-slate-300 border-b border-slate-800 flex flex-wrap items-center justify-center gap-2">
+      <div className="bg-slate-900 px-3 py-2 text-center text-[11px] sm:text-xs text-slate-300 border-b border-slate-800 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5">
         <span className="flex items-center gap-1 text-sun font-semibold">
           <Globe size={13} /> Website Publik PPDB Ponpes Humairah
         </span>
         <span className="hidden sm:inline text-slate-500">•</span>
         <button
           onClick={() => go('register')}
-          className="text-xs font-semibold text-blue-300 hover:text-white underline inline-flex items-center gap-1"
+          className="font-semibold text-blue-300 hover:text-white underline inline-flex items-center gap-1"
         >
           Portal Calon Santri <ArrowRight size={12} />
         </button>
         <span className="hidden sm:inline text-slate-500">•</span>
         <button
           onClick={() => go('login')}
-          className="text-xs font-bold text-amber-300 hover:text-white underline inline-flex items-center gap-1"
+          className="font-bold text-amber-300 hover:text-white underline inline-flex items-center gap-1"
         >
           <Lock size={12} /> Login Panitia PPDB
         </button>
@@ -356,18 +356,18 @@ function PublicLandingPage({ go }) {
 
       {/* Public Sticky Navbar Header */}
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 px-4 backdrop-blur-md md:px-8">
-        <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4">
+        <div className="mx-auto flex h-16 sm:h-20 max-w-6xl items-center justify-between gap-3">
           {/* Brand Logo */}
           <button
             type="button"
             aria-label="Kembali ke atas halaman Ponpes Humairah"
-            className="flex items-center py-1 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-lg"
+            className="flex min-w-0 items-center py-1 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-lg"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           >
             <img
               src={logoBanner}
               alt="Logo Yayasan Humaira - Pondok Pesantren Humairah"
-              className="h-10 sm:h-12 md:h-14 w-auto object-contain shrink-0"
+              className="h-9 sm:h-12 md:h-14 w-auto max-w-[215px] sm:max-w-none object-contain shrink-0"
             />
           </button>
 
@@ -423,35 +423,35 @@ function PublicLandingPage({ go }) {
       </header>
 
       {/* Main Public Body Container */}
-      <main className="mx-auto max-w-6xl px-4 py-8 md:px-8 md:py-10 space-y-12">
+      <main className="mx-auto max-w-6xl px-4 py-6 sm:py-8 md:px-8 md:py-10 space-y-10 sm:space-y-12">
         {/* Hero Section */}
-        <section className="hero relative overflow-hidden rounded-[28px] p-7 text-white sm:p-10 md:p-12 shadow-soft">
+        <section className="hero relative overflow-hidden rounded-[24px] sm:rounded-[28px] p-5 text-white sm:p-10 md:p-12 shadow-soft">
           <div className="hero-orb orb-one" />
           <div className="hero-orb orb-two" />
-          <div className="relative z-10 grid gap-8 lg:grid-cols-[1fr_310px] lg:items-center">
+          <div className="relative z-10 grid gap-6 sm:gap-8 lg:grid-cols-[1fr_310px] lg:items-center">
             <div className="max-w-2xl">
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold backdrop-blur-sm">
-                <Sparkles size={14} className="text-sun" /> PENERIMAAN SANTRI BARU 2026/2027
+              <div className="mb-4 sm:mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold backdrop-blur-sm">
+                <Sparkles size={14} className="text-sun shrink-0" /> PENERIMAAN SANTRI BARU 2026/2027
               </div>
-              <h1 className="text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl">
+              <h1 className="text-2xl font-extrabold leading-[1.18] tracking-tight sm:text-4xl lg:text-5xl">
                 Mulai perjalanan ilmu dan adab bersama <span className="text-sun">Ponpes Humairah.</span>
               </h1>
-              <p className="mt-5 text-sm leading-7 text-blue-100 md:text-base max-w-xl">
+              <p className="mt-4 sm:mt-5 text-sm leading-6 sm:leading-7 text-blue-100 md:text-base max-w-xl">
                 Mencetak generasi muslim pembelajar yang berakhlak mulia, hafal Al-Qur’an, fasih berbahasa Arab, dan unggul dalam prestasi akademik.
               </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Button onClick={() => go('register')} className="!bg-sun !text-slate-900 hover:!bg-yellow-400 font-extrabold !px-6 !py-3">
+              <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+                <Button onClick={() => go('register')} className="w-full sm:w-auto !bg-sun !text-slate-900 hover:!bg-yellow-400 font-extrabold !px-6 !py-3">
                   Daftar Santri Baru <ChevronRight size={18} />
                 </Button>
                 <Button
                   variant="outline"
                   onClick={() => scrollTo('flow-section')}
-                  className="!border-white/25 !bg-white/10 !text-white hover:!bg-white/20 backdrop-blur-sm !px-5 !py-3"
+                  className="w-full sm:w-auto !border-white/25 !bg-white/10 !text-white hover:!bg-white/20 backdrop-blur-sm !px-5 !py-3"
                 >
                   Pelajari Alur PPDB
                 </Button>
               </div>
-              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-xs sm:text-sm text-blue-100">
+              <div className="mt-6 sm:mt-8 flex flex-wrap gap-x-5 gap-y-2 text-xs sm:text-sm text-blue-100">
                 <span className="flex items-center gap-2">
                   <CheckCircle2 size={16} className="text-sun shrink-0" /> Pendaftaran 100% Online
                 </span>
@@ -486,7 +486,7 @@ function PublicLandingPage({ go }) {
         </section>
 
         {/* 4-Step Registration Flow */}
-        <section id="flow-section" className="scroll-mt-28 panel p-7 md:p-9">
+        <section id="flow-section" className="scroll-mt-24 panel p-5 sm:p-7 md:p-9">
           <SectionTitle
             eyebrow="Panduan Pendaftaran"
             title="Alur Pendaftaran Santri Baru"
@@ -530,8 +530,8 @@ function PublicLandingPage({ go }) {
         </section>
 
         {/* Fees and Requirements */}
-        <section id="fees-section" className="scroll-mt-28 grid gap-6 lg:grid-cols-2 items-stretch">
-          <div className="panel p-7 md:p-8 flex flex-col justify-between">
+        <section id="fees-section" className="scroll-mt-24 grid gap-5 sm:gap-6 lg:grid-cols-2 items-stretch">
+          <div className="panel p-5 sm:p-7 md:p-8 flex flex-col justify-between">
             <div>
               <SectionTitle
                 eyebrow="Transparansi Biaya"
@@ -558,7 +558,7 @@ function PublicLandingPage({ go }) {
             </div>
           </div>
 
-          <div className="panel p-7 md:p-8 flex flex-col justify-between">
+          <div className="panel p-5 sm:p-7 md:p-8 flex flex-col justify-between">
             <div>
               <SectionTitle
                 eyebrow="Persyaratan Santri"
@@ -850,7 +850,7 @@ function Login({ go, onLoginSuccess }) {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col justify-between p-4 md:p-8">
       {/* Top Bar Switcher */}
-      <div className="max-w-5xl mx-auto w-full flex items-center justify-between pb-6">
+      <div className="max-w-5xl mx-auto w-full flex flex-wrap items-center justify-between gap-2 pb-5 sm:pb-6">
         <button
           onClick={() => go('landing')}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-brand-700 transition"
@@ -866,19 +866,19 @@ function Login({ go, onLoginSuccess }) {
       </div>
 
       {/* Main Login Box */}
-      <div className="mx-auto my-auto grid max-w-4xl w-full overflow-hidden rounded-[28px] bg-white shadow-soft md:grid-cols-2 border border-slate-200/70">
+      <div className="mx-auto my-auto grid max-w-4xl w-full overflow-hidden rounded-[24px] sm:rounded-[28px] bg-white shadow-soft md:grid-cols-2 border border-slate-200/70">
         {/* Left Side Art / Branding */}
-        <div className="login-art p-8 text-white md:p-11 flex flex-col justify-between">
+        <div className="login-art p-6 text-white sm:p-8 md:p-11 flex flex-col justify-between">
           <div>
-            <div className="pb-6 border-b border-white/15">
+            <div className="pb-5 sm:pb-6 border-b border-white/15">
               <img
                 src={logoWhite}
                 alt="Logo Yayasan Humaira - Ponpes Humairah"
-                className="h-14 sm:h-16 w-auto max-w-full object-contain"
+                className="h-11 sm:h-14 md:h-16 w-auto max-w-full object-contain"
               />
             </div>
 
-            <h2 className="mt-7 text-2xl sm:text-3xl font-extrabold tracking-tight">
+            <h2 className="mt-6 sm:mt-7 text-2xl sm:text-3xl font-extrabold tracking-tight">
               Portal Panitia PPDB
             </h2>
             <p className="mt-3 text-sm leading-6 text-blue-100">
@@ -910,7 +910,7 @@ function Login({ go, onLoginSuccess }) {
         </div>
 
         {/* Right Form */}
-        <form className="p-8 md:p-11 flex flex-col justify-between" onSubmit={handleLogin} noValidate>
+        <form className="p-6 sm:p-8 md:p-11 flex flex-col justify-between" onSubmit={handleLogin} noValidate>
           <div>
             <div className="mb-7">
               <h3 className="text-2xl font-extrabold tracking-tight text-slate-900">ADMIN HUMAIRA</h3>
@@ -1131,7 +1131,7 @@ function Register({ go, onAddApplicant }) {
           </div>
         </div>
       ) : (
-        <form onSubmit={submit} className="panel p-6 md:p-9 space-y-7">
+        <form onSubmit={submit} className="panel p-5 sm:p-6 md:p-9 space-y-6 sm:space-y-7">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-5">
             <div className="flex items-center gap-3">
               <div className="rounded-xl bg-blue-50 p-3 text-brand-700">
@@ -1223,11 +1223,11 @@ function Register({ go, onAddApplicant }) {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
-            <Button variant="outline" onClick={() => go('landing')}>
+          <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-100 pt-5">
+            <Button variant="outline" onClick={() => go('landing')} className="w-full sm:w-auto">
               Kembali ke Web Publik
             </Button>
-            <Button type="submit">
+            <Button type="submit" className="w-full sm:w-auto">
               Simpan & Lanjut Unggah Berkas <ChevronRight size={16} />
             </Button>
           </div>
@@ -1358,11 +1358,11 @@ function Documents({ go }) {
             })}
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
-            <Button variant="outline" onClick={() => go('register')}>
+          <div className="mt-6 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-100 pt-4">
+            <Button variant="outline" onClick={() => go('register')} className="w-full sm:w-auto">
               Kembali ke Formulir
             </Button>
-            <Button onClick={() => go('payment')}>
+            <Button onClick={() => go('payment')} className="w-full sm:w-auto">
               Lanjut ke Pembayaran <ChevronRight size={16} />
             </Button>
           </div>
@@ -1522,14 +1522,14 @@ function Payment({ go }) {
               </div>
               <div className="space-y-1 text-xs">
                 <p className="text-slate-400 font-medium">{bankAccounts[selectedBank].name}</p>
-                <div className="flex items-center justify-between">
-                  <span className="text-base font-mono font-bold text-slate-900">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-sm sm:text-base font-mono font-bold text-slate-900 break-all">
                     {bankAccounts[selectedBank].no}
                   </span>
                   <button
                     type="button"
                     onClick={() => copyAccount(bankAccounts[selectedBank].no)}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:text-brand-900"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:text-brand-900 shrink-0"
                   >
                     {copied ? <CheckCheck size={14} className="text-emerald-600" /> : <Copy size={14} />}
                     {copied ? 'Tersalin' : 'Salin No. Rek'}
@@ -1558,13 +1558,13 @@ function Payment({ go }) {
           {/* Upload Proof */}
           <div className="mt-6 border-t border-slate-100 pt-5">
             <span className="mb-2 block text-sm font-bold text-slate-800">Upload Bukti Transfer / Pembayaran</span>
-            <label className="flex cursor-pointer items-center justify-between rounded-xl border border-dashed border-slate-300 p-4 hover:border-brand-500 hover:bg-blue-50/20 transition">
-              <div className="flex items-center gap-3">
-                <div className="rounded-xl bg-blue-50 p-2.5 text-brand-700">
+            <label className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer rounded-xl border border-dashed border-slate-300 p-4 hover:border-brand-500 hover:bg-blue-50/20 transition">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="rounded-xl bg-blue-50 p-2.5 text-brand-700 shrink-0">
                   <UploadCloud size={20} />
                 </div>
-                <div>
-                  <p className="text-sm font-semibold text-slate-800">
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-slate-800 truncate">
                     {proofFile ? proofFile.name : 'Pilih file screenshot bukti transfer'}
                   </p>
                   <p className="text-xs text-slate-400">
@@ -1572,7 +1572,7 @@ function Payment({ go }) {
                   </p>
                 </div>
               </div>
-              <span className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-xs">
+              <span className="self-start sm:self-center rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-xs shrink-0">
                 Browse
               </span>
               <input
@@ -1587,11 +1587,11 @@ function Payment({ go }) {
             </label>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
-            <Button variant="outline" onClick={() => go('documents')}>
+          <div className="mt-6 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-100 pt-5">
+            <Button variant="outline" onClick={() => go('documents')} className="w-full sm:w-auto">
               Kembali ke Berkas
             </Button>
-            <Button onClick={() => go('home')}>
+            <Button onClick={() => go('home')} className="w-full sm:w-auto">
               Selesai & Kembali ke Beranda <ChevronRight size={16} />
             </Button>
           </div>
@@ -1648,12 +1648,12 @@ function CardPage({ applicantsList = INITIAL_APPLICANTS, selectedCardId, onSelec
         title="Cetak Kartu Tanda Pendaftaran Santri"
         desc="Pilih calon santri lalu cetak kartu pendaftaran resmi melalui dialog print browser."
         action={
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 w-full sm:w-auto">
             <select
               aria-label="Pilih calon santri untuk dicetak kartunya"
               value={currentApplicant.id}
               onChange={(e) => onSelectCardId?.(e.target.value)}
-              className="field w-auto min-w-[220px] cursor-pointer py-2 text-xs font-semibold"
+              className="field w-full sm:w-auto sm:min-w-[220px] cursor-pointer py-2 text-xs font-semibold"
             >
               {applicantsList.map((a) => (
                 <option key={a.id} value={a.id}>
@@ -1661,7 +1661,7 @@ function CardPage({ applicantsList = INITIAL_APPLICANTS, selectedCardId, onSelec
                 </option>
               ))}
             </select>
-            <Button onClick={() => window.print()} className="print-keep">
+            <Button onClick={() => window.print()} className="print-keep w-full sm:w-auto">
               <Printer size={16} /> Cetak Kartu Sekarang
             </Button>
           </div>
@@ -1670,33 +1670,33 @@ function CardPage({ applicantsList = INITIAL_APPLICANTS, selectedCardId, onSelec
 
       <div className="mx-auto max-w-3xl">
         {/* Printable Card Area */}
-        <div className="print-card overflow-hidden rounded-[26px] border border-blue-100 bg-white shadow-soft">
+        <div className="print-card overflow-hidden rounded-[22px] sm:rounded-[26px] border border-blue-100 bg-white shadow-soft">
           {/* Card Header */}
-          <div className="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-brand-900 via-brand-700 to-blue-600 px-7 py-6 text-white">
-            <div className="flex items-center gap-3.5">
-              <div className="rounded-2xl bg-white p-1.5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-brand-900 via-brand-700 to-blue-600 px-5 py-5 sm:px-7 sm:py-6 text-white">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="rounded-2xl bg-white p-1.5 shadow-sm shrink-0">
                 <img
                   src={logoPonpes}
                   alt="Logo Ponpes Humairah"
-                  className="h-11 w-11 object-contain"
+                  className="h-10 w-10 sm:h-11 sm:w-11 object-contain"
                 />
               </div>
-              <div>
-                <p className="text-[11px] font-bold tracking-[.18em] text-blue-100 uppercase">
+              <div className="min-w-0">
+                <p className="text-[10px] sm:text-[11px] font-bold tracking-[.16em] text-blue-100 uppercase">
                   PENERIMAAN SANTRI BARU (PPDB)
                 </p>
-                <h3 className="text-xl font-extrabold tracking-tight">PONDOK PESANTREN HUMAIRAH</h3>
-                <p className="text-xs text-blue-200 max-w-md">Kp. Parakan Jati No. 1, RT 04/RW 04, Desa Susukan, Kecamatan Bojonggede, Kabupaten Bogor, Jawa Barat 16920</p>
+                <h3 className="text-base sm:text-xl font-extrabold tracking-tight">PONDOK PESANTREN HUMAIRAH</h3>
+                <p className="text-[11px] sm:text-xs text-blue-200 max-w-md">Kp. Parakan Jati No. 1, RT 04/RW 04, Desa Susukan, Kecamatan Bojonggede, Kabupaten Bogor, Jawa Barat 16920</p>
               </div>
             </div>
-            <div className="rounded-xl bg-sun px-3.5 py-2 text-center text-slate-900 shadow-xs">
+            <div className="rounded-xl bg-sun px-3.5 py-2 text-center text-slate-900 shadow-xs shrink-0">
               <p className="text-[10px] font-extrabold uppercase tracking-wider">TAHUN AJARAN</p>
               <p className="text-sm font-black">2026 / 2027</p>
             </div>
           </div>
 
           {/* Card Body */}
-          <div className="grid gap-6 p-7 md:grid-cols-[1fr_160px] md:p-9">
+          <div className="grid gap-6 p-5 sm:p-7 md:grid-cols-[1fr_160px] md:p-9">
             <div>
               <div className="flex items-center gap-2">
                 <Badge kind="green">Pendaftaran Terdata</Badge>
@@ -1769,11 +1769,11 @@ function CardPage({ applicantsList = INITIAL_APPLICANTS, selectedCardId, onSelec
         {/* Disclaimer below card */}
         <div className="mt-5 text-center text-xs text-slate-400 no-print">
           <p>Format cetak didukung penuh oleh browser printer (A4 / F4). Data pada kartu ini adalah data simulasi prototype.</p>
-          <div className="mt-3 flex justify-center gap-3">
-            <Button variant="outline" onClick={() => go('applicants')}>
+          <div className="mt-3 flex flex-col sm:flex-row justify-center gap-2.5 sm:gap-3">
+            <Button variant="outline" onClick={() => go('applicants')} className="w-full sm:w-auto">
               Kembali ke Data Pendaftar
             </Button>
-            <Button variant="secondary" onClick={() => go('dashboard')}>
+            <Button variant="secondary" onClick={() => go('dashboard')} className="w-full sm:w-auto">
               Kembali ke Dashboard Admin
             </Button>
           </div>
@@ -1838,14 +1838,14 @@ function Dashboard({ applicantsList, go, onSelectApplicant }) {
       <div className="mt-5 grid gap-5 xl:grid-cols-[1.35fr_.65fr]">
         {/* Trend Bar Chart */}
         <div className="panel p-5">
-          <div className="mb-5 flex items-center justify-between">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="font-bold text-slate-900">Aktivitas Pendaftaran Harian</h3>
               <p className="mt-0.5 text-xs text-slate-400">Statistik 7 hari terakhir · data simulasi</p>
             </div>
             <Badge>7 Hari Terakhir</Badge>
           </div>
-          <div className="flex h-48 items-end gap-3 border-b border-l border-slate-100 px-3 pb-0 pt-4">
+          <div className="flex h-48 items-end gap-2 sm:gap-3 border-b border-l border-slate-100 px-2 sm:px-3 pb-0 pt-4">
             {[36, 48, 40, 66, 53, 82, 72].map((v, i) => (
               <div className="flex h-full flex-1 flex-col items-center justify-end gap-2" key={i}>
                 <div
@@ -1858,7 +1858,7 @@ function Dashboard({ applicantsList, go, onSelectApplicant }) {
               </div>
             ))}
           </div>
-          <div className="mt-4 flex items-center justify-between text-xs text-slate-500">
+          <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs text-slate-500">
             <span>Rata-rata pendaftaran harian: <strong>14 calon santri</strong></span>
             <span>Total minggu ini: <strong>42 pendaftar</strong></span>
           </div>
@@ -1900,12 +1900,12 @@ function Dashboard({ applicantsList, go, onSelectApplicant }) {
 
       {/* Recent Applicants Table */}
       <div className="panel mt-5">
-        <div className="flex items-center justify-between p-5 border-b border-slate-100">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 border-b border-slate-100">
           <div>
             <h3 className="font-bold text-slate-900">Pendaftar Terbaru Membutuhkan Tindakan</h3>
             <p className="mt-0.5 text-xs text-slate-400">Daftar calon santri masuk yang siap divalidasi</p>
           </div>
-          <Button variant="ghost" onClick={() => go('applicants')}>
+          <Button variant="ghost" onClick={() => go('applicants')} className="w-full sm:w-auto">
             Lihat Semua Pendaftar <ArrowUpRight size={16} />
           </Button>
         </div>
@@ -1958,9 +1958,9 @@ function Applicants({ applicantsList, go, onSelectApplicant }) {
 
       <div className="panel">
         {/* Controls Bar */}
-        <div className="flex flex-wrap items-center gap-3 border-b border-slate-100 p-5">
+        <div className="grid gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3 border-b border-slate-100 p-4 sm:p-5">
           {/* Search Input */}
-          <div className="relative min-w-[240px] flex-1">
+          <div className="relative w-full sm:min-w-[240px] sm:flex-1">
             <Search size={16} className="absolute left-3.5 top-3 text-slate-400" />
             <input
               className="field pl-10"
@@ -1972,7 +1972,7 @@ function Applicants({ applicantsList, go, onSelectApplicant }) {
 
           {/* Status Filter */}
           <select
-            className="field w-auto min-w-40 cursor-pointer"
+            className="field w-full sm:w-auto sm:min-w-40 cursor-pointer"
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
           >
@@ -1985,7 +1985,7 @@ function Applicants({ applicantsList, go, onSelectApplicant }) {
 
           {/* Program Filter */}
           <select
-            className="field w-auto min-w-40 cursor-pointer"
+            className="field w-full sm:w-auto sm:min-w-40 cursor-pointer"
             value={filterProgram}
             onChange={(e) => setFilterProgram(e.target.value)}
           >
@@ -1999,6 +1999,7 @@ function Applicants({ applicantsList, go, onSelectApplicant }) {
           {/* Export Button */}
           <Button
             variant="outline"
+            className="w-full sm:w-auto"
             onClick={() => {
               setExportNotice(true)
               setTimeout(() => setExportNotice(false), 4000)
@@ -2073,7 +2074,7 @@ function Validation({ applicantsList, onUpdateStatus, go }) {
       />
 
       {/* Tabs */}
-      <div className="mb-5 flex gap-2">
+      <div className="mb-5 grid grid-cols-1 sm:flex sm:flex-wrap gap-2">
         {['Berkas', 'Pembayaran'].map((t) => (
           <button
             type="button"
@@ -2082,7 +2083,7 @@ function Validation({ applicantsList, onUpdateStatus, go }) {
               setValidationAlert(null)
             }}
             key={t}
-            className={`rounded-xl px-5 py-2.5 text-sm font-semibold transition ${
+            className={`rounded-xl px-4 sm:px-5 py-2.5 text-sm font-semibold transition text-center ${
               tab === t ? 'bg-brand-700 text-white shadow-xs' : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
             }`}
           >
@@ -2124,11 +2125,11 @@ function Validation({ applicantsList, onUpdateStatus, go }) {
           {pendingList.map((a) => (
             <div className="panel p-5 flex flex-col justify-between" key={a.id}>
               <div>
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-start justify-between gap-2.5">
+                  <div className="flex items-center gap-3 min-w-0">
                     <div className={`avatar ${a.tone}`}>{a.initial}</div>
-                    <div>
-                      <h4 className="font-bold text-slate-900">{a.name}</h4>
+                    <div className="min-w-0">
+                      <h4 className="font-bold text-slate-900 truncate">{a.name}</h4>
                       <p className="text-xs text-slate-400">
                         {a.id} · <span className="font-medium text-slate-600">{a.program}</span>
                       </p>
@@ -2140,15 +2141,15 @@ function Validation({ applicantsList, onUpdateStatus, go }) {
                 </div>
 
                 <div className="mt-4 rounded-xl bg-slate-50 p-4 border border-slate-100">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                      <FileText size={16} className="text-brand-700" />
-                      {tab === 'Berkas' ? 'Dokumen: KK, Akta, Pas Foto' : 'Bukti Transfer Bank · Rp150.000'}
+                      <FileText size={16} className="text-brand-700 shrink-0" />
+                      <span>{tab === 'Berkas' ? 'Dokumen: KK, Akta, Pas Foto' : 'Bukti Transfer Bank · Rp150.000'}</span>
                     </div>
                     <button
                       type="button"
                       onClick={() => setPreviewItem({ applicant: a, type: tab })}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-brand-700 hover:text-brand-900"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-brand-700 hover:text-brand-900 shrink-0"
                     >
                       <Eye size={13} /> Pratinjau
                     </button>
@@ -2161,11 +2162,11 @@ function Validation({ applicantsList, onUpdateStatus, go }) {
                 </div>
               </div>
 
-              <div className="mt-5 border-t border-slate-100 pt-4 flex gap-2">
-                <Button className="flex-1" onClick={() => handleAction(a.id, 'approve')}>
+              <div className="mt-5 border-t border-slate-100 pt-4 flex flex-col sm:flex-row gap-2">
+                <Button className="w-full sm:flex-1" onClick={() => handleAction(a.id, 'approve')}>
                   <Check size={15} /> Setujui {tab}
                 </Button>
-                <Button variant="outline" className="flex-1" onClick={() => handleAction(a.id, 'reject')}>
+                <Button variant="outline" className="w-full sm:flex-1" onClick={() => handleAction(a.id, 'reject')}>
                   <XCircle size={15} /> Minta Revisi
                 </Button>
               </div>
@@ -2177,7 +2178,7 @@ function Validation({ applicantsList, onUpdateStatus, go }) {
       {/* Preview Modal */}
       {previewItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-5 sm:p-6 shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
                 <h4 className="font-bold text-slate-900">
@@ -2302,13 +2303,13 @@ function WhatsApp({ applicantsList }) {
       />
 
       <div className="grid gap-5 xl:grid-cols-[1.1fr_.9fr]">
-        <div className="panel p-6">
-          <div className="mb-5 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="rounded-xl bg-emerald-50 p-3 text-emerald-600">
+        <div className="panel p-5 sm:p-6">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="rounded-xl bg-emerald-50 p-3 text-emerald-600 shrink-0">
                 <MessageCircle size={22} />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h3 className="font-bold text-slate-900">Kirim Notifikasi WhatsApp</h3>
                 <p className="text-xs text-slate-400">Mode Simulasi · Belum Terhubung Gateway Eksternal</p>
               </div>
@@ -2347,7 +2348,7 @@ function WhatsApp({ applicantsList }) {
 
             <div>
               <span className="mb-1.5 block text-sm font-medium text-slate-700">Pilih Template Notifikasi</span>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {[
                   ['registration', 'Pendaftaran Diterima'],
                   ['document', 'Verifikasi Berkas'],
@@ -2404,7 +2405,7 @@ function WhatsApp({ applicantsList }) {
               {logs.map((log, i) => (
                 <div
                   key={i}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50/60 p-3 text-xs"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-xl border border-slate-100 bg-slate-50/60 p-3 text-xs"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="rounded-lg bg-emerald-50 p-2 text-emerald-600 shrink-0">
@@ -2415,7 +2416,9 @@ function WhatsApp({ applicantsList }) {
                       <p className="text-[11px] text-slate-400">{log.phone} · {log.time}</p>
                     </div>
                   </div>
-                  <Badge kind={log.kind}>{log.status}</Badge>
+                  <div className="self-start sm:self-center shrink-0">
+                    <Badge kind={log.kind}>{log.status}</Badge>
+                  </div>
                 </div>
               ))}
             </div>
@@ -2473,7 +2476,7 @@ function Reports({ applicantsList }) {
               { name: 'Bahasa Arab Intensif', count: 24, percent: '19%', quota: '30' },
             ].map((p) => (
               <div key={p.name}>
-                <div className="mb-2 flex justify-between text-sm">
+                <div className="mb-2 flex flex-wrap items-baseline justify-between gap-1 text-sm">
                   <span className="font-semibold text-slate-800">{p.name}</span>
                   <span className="text-slate-500 text-xs">
                     {p.count} Santri ({p.percent}) · Kuota: {p.quota}
@@ -2544,12 +2547,12 @@ function HomeDashboard({ go }) {
       />
 
       <div className="grid gap-5 lg:grid-cols-[1.25fr_.75fr]">
-        <div className="panel p-7 flex flex-col justify-between">
+        <div className="panel p-5 sm:p-7 flex flex-col justify-between">
           <div>
             <div className="inline-flex rounded-2xl bg-blue-50 p-3 text-brand-700">
               <GraduationCap size={28} />
             </div>
-            <h3 className="mt-5 text-2xl font-bold text-slate-900">
+            <h3 className="mt-4 sm:mt-5 text-xl sm:text-2xl font-bold text-slate-900">
               Alur Pendaftaran Santri Baru 2026/2027
             </h3>
             <p className="mt-3 max-w-xl text-sm leading-6 text-slate-500">
@@ -2557,14 +2560,14 @@ function HomeDashboard({ go }) {
             </p>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Button onClick={() => go('register')}>
+          <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
+            <Button onClick={() => go('register')} className="w-full sm:w-auto">
               Mulai Isi Formulir <ChevronRight size={16} />
             </Button>
             <Button
               variant="outline"
               onClick={() => go('landing')}
-              className="!border-slate-200"
+              className="w-full sm:w-auto !border-slate-200"
             >
               <Globe size={15} /> Lihat Profil Pondok
             </Button>
@@ -2886,133 +2889,139 @@ export default function App() {
       {/* Main Content Area */}
       <div className="flex min-h-screen flex-col lg:pl-[270px]">
         {/* Topbar / Header Navbar */}
-        <header className="sticky top-0 z-20 flex h-[76px] items-center justify-between border-b border-slate-200/80 bg-white/95 px-4 backdrop-blur-md md:px-8">
-          {/* Sisi Kiri: Menu Hamburger & Breadcrumb */}
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-20 flex h-16 sm:h-[76px] items-center justify-between gap-2 border-b border-slate-200/80 bg-white/95 px-3 sm:px-4 backdrop-blur-md md:px-8">
+          {/* Sisi Kiri: Menu Hamburger & Breadcrumb (Khusus Panel Admin) */}
+          <div className="flex items-center gap-2.5 min-w-0">
             <button
               onClick={() => setMobileOpen(true)}
               aria-label="Buka navigasi menu"
-              className="rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 lg:hidden"
+              className="rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 lg:hidden shrink-0"
             >
               <Menu size={19} />
             </button>
-            <div className="flex flex-col justify-center">
-              <div className="flex items-center gap-1.5 text-xs text-slate-400">
-                <button
-                  onClick={() => go(isAdminMode ? 'dashboard' : 'home')}
-                  className="hover:text-brand-700 transition font-medium"
-                >
-                  {isAdminMode ? 'Panel Panitia PPDB' : 'Portal Calon Santri'}
-                </button>
-                <ChevronRight size={12} className="text-slate-300" />
-                <span className="text-slate-500 font-medium">{activeGroup}</span>
-                <ChevronRight size={12} className="text-slate-300" />
-                <span className="rounded-md bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-brand-700">
-                  {activeLabel}
-                </span>
+            {isAdminMode && (
+              <div className="flex flex-col justify-center min-w-0">
+                <div className="flex items-center gap-1.5 text-xs text-slate-400">
+                  <button
+                    onClick={() => go('dashboard')}
+                    className="hidden md:inline hover:text-brand-700 transition font-medium"
+                  >
+                    Panel Panitia PPDB
+                  </button>
+                  <ChevronRight size={12} className="hidden md:inline text-slate-300 shrink-0" />
+                  <span className="hidden lg:inline text-slate-500 font-medium">{activeGroup}</span>
+                  <ChevronRight size={12} className="hidden lg:inline text-slate-300 shrink-0" />
+                  <span className="truncate rounded-md bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-brand-700">
+                    {activeLabel}
+                  </span>
+                </div>
+                <p className="mt-0.5 hidden text-xs font-semibold text-slate-700 md:block">
+                  Tahun Ajaran 2026/2027 · Ponpes Humairah
+                </p>
               </div>
-              <p className="mt-0.5 hidden text-xs font-semibold text-slate-700 sm:block">
-                Tahun Ajaran 2026/2027 · Ponpes Humairah
-              </p>
-            </div>
+            )}
           </div>
 
-          {/* Sisi Kanan: Search Bar, Notifications, Mode Action */}
-          <div className="flex items-center gap-2 md:gap-4">
+          {/* Sisi Kanan */}
+          <div className="ml-auto flex items-center gap-2 sm:gap-2.5 md:gap-3 shrink-0">
             {/* Quick Button to Web Publik */}
             <button
               onClick={() => go('landing')}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-brand-300 hover:text-brand-700 hover:bg-blue-50/50 transition"
+              className={`${isAdminMode ? 'hidden sm:inline-flex' : 'inline-flex'} items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 sm:px-3.5 py-2 text-xs font-semibold text-slate-600 hover:border-brand-300 hover:text-brand-700 hover:bg-blue-50/50 transition`}
             >
-              <Globe size={14} className="text-brand-600" />
+              <Globe size={14} className="text-brand-600 shrink-0" />
               <span>Web Publik</span>
             </button>
 
-            {/* Quick Menu Search */}
-            <div className="relative">
-              <Search size={15} className="absolute left-3 top-2.5 text-slate-400" />
-              <input
-                className="h-9 w-36 sm:w-52 rounded-xl border border-slate-200 bg-slate-50/80 pl-9 pr-3 text-xs text-slate-800 placeholder-slate-400 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
-                placeholder={isAdminMode ? "Cari menu panitia..." : "Cari menu pendaftaran..."}
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-              {search && (
-                <div className="absolute right-0 top-11 z-30 w-64 rounded-xl border border-slate-100 bg-white p-2 shadow-soft">
-                  <p className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    Hasil Pencarian Menu
-                  </p>
-                  {activeNavList
-                    .flatMap((g) => g.items)
-                    .filter((i) => i[0].toLowerCase().includes(search.toLowerCase()))
-                    .map((i) => (
-                      <button
-                        key={i[1]}
-                        onClick={() => {
-                          go(i[1])
-                          setSearch('')
-                        }}
-                        className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium text-slate-700 hover:bg-blue-50 hover:text-brand-700"
-                      >
-                        <span>{i[0]}</span>
-                        <ChevronRight size={13} className="text-slate-300" />
-                      </button>
-                    ))}
-                  {activeNavList.flatMap((g) => g.items).filter((i) =>
-                    i[0].toLowerCase().includes(search.toLowerCase())
-                  ).length === 0 && (
-                    <p className="p-3 text-center text-xs text-slate-400">Menu tidak ditemukan</p>
+            {isAdminMode && (
+              <>
+                {/* Quick Menu Search (Panel Admin - Desktop/Tablet) */}
+                <div className="relative hidden md:block">
+                  <Search size={15} className="absolute left-3 top-2.5 text-slate-400" />
+                  <input
+                    className="h-9 w-48 lg:w-52 rounded-xl border border-slate-200 bg-slate-50/80 pl-9 pr-3 text-xs text-slate-800 placeholder-slate-400 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
+                    placeholder="Cari menu panitia..."
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                  />
+                  {search && (
+                    <div className="absolute right-0 top-11 z-30 w-64 rounded-xl border border-slate-100 bg-white p-2 shadow-soft">
+                      <p className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        Hasil Pencarian Menu
+                      </p>
+                      {activeNavList
+                        .flatMap((g) => g.items)
+                        .filter((i) => i[0].toLowerCase().includes(search.toLowerCase()))
+                        .map((i) => (
+                          <button
+                            key={i[1]}
+                            onClick={() => {
+                              go(i[1])
+                              setSearch('')
+                            }}
+                            className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium text-slate-700 hover:bg-blue-50 hover:text-brand-700"
+                          >
+                            <span>{i[0]}</span>
+                            <ChevronRight size={13} className="text-slate-300" />
+                          </button>
+                        ))}
+                      {activeNavList.flatMap((g) => g.items).filter((i) =>
+                        i[0].toLowerCase().includes(search.toLowerCase())
+                      ).length === 0 && (
+                        <p className="p-3 text-center text-xs text-slate-400">Menu tidak ditemukan</p>
+                      )}
+                    </div>
                   )}
                 </div>
-              )}
-            </div>
 
-            {/* Notifications (Khusus Admin atau Informasi Santri) */}
-            <div className="relative">
-              <button
-                onClick={() => setShowNotifications(!showNotifications)}
-                aria-label="Notifikasi PPDB"
-                className="relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 transition"
-              >
-                <Bell size={18} />
-                <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-white" />
-              </button>
-              {showNotifications && (
-                <div className="absolute right-0 top-12 z-30 w-72 rounded-2xl border border-slate-100 bg-white p-4 shadow-soft">
-                  <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                    <p className="font-bold text-sm text-slate-900">Notifikasi Masuk</p>
-                    <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-brand-700">
-                      2 baru
-                    </span>
-                  </div>
-                  <div className="mt-3 space-y-2.5 text-xs">
-                    <div className="rounded-xl bg-slate-50 p-2.5">
-                      <p className="font-semibold text-slate-800">Berkas Menunggu Validasi</p>
-                      <p className="text-[11px] text-slate-400 mt-0.5">
-                        {applicantsList.filter((a) => a.status === 'Menunggu').length} berkas perlu diverifikasi.
-                      </p>
-                    </div>
-                    <div className="rounded-xl bg-slate-50 p-2.5">
-                      <p className="font-semibold text-slate-800">Bukti Transfer Baru</p>
-                      <p className="text-[11px] text-slate-400 mt-0.5">
-                        {applicantsList.filter((a) => a.payment === 'Menunggu').length} bukti pembayaran siap diperiksa.
-                      </p>
-                    </div>
-                  </div>
+                {/* Notifications (Panel Admin) */}
+                <div className="relative">
                   <button
-                    onClick={() => {
-                      go(isAdminMode ? 'validation' : 'documents')
-                      setShowNotifications(false)
-                    }}
-                    className="mt-3 block w-full rounded-xl bg-blue-50 py-2 text-center text-xs font-bold text-brand-700 hover:bg-blue-100 transition"
+                    onClick={() => setShowNotifications(!showNotifications)}
+                    aria-label="Notifikasi PPDB"
+                    className="relative rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 transition"
                   >
-                    {isAdminMode ? 'Buka Halaman Validasi' : 'Periksa Status Berkas'}
+                    <Bell size={18} />
+                    <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-white" />
                   </button>
+                  {showNotifications && (
+                    <div className="absolute right-0 top-12 z-30 w-[min(18rem,calc(100vw-2rem))] rounded-2xl border border-slate-100 bg-white p-4 shadow-soft">
+                      <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                        <p className="font-bold text-sm text-slate-900">Notifikasi Masuk</p>
+                        <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-brand-700">
+                          2 baru
+                        </span>
+                      </div>
+                      <div className="mt-3 space-y-2.5 text-xs">
+                        <div className="rounded-xl bg-slate-50 p-2.5">
+                          <p className="font-semibold text-slate-800">Berkas Menunggu Validasi</p>
+                          <p className="text-[11px] text-slate-400 mt-0.5">
+                            {applicantsList.filter((a) => a.status === 'Menunggu').length} berkas perlu diverifikasi.
+                          </p>
+                        </div>
+                        <div className="rounded-xl bg-slate-50 p-2.5">
+                          <p className="font-semibold text-slate-800">Bukti Transfer Baru</p>
+                          <p className="text-[11px] text-slate-400 mt-0.5">
+                            {applicantsList.filter((a) => a.payment === 'Menunggu').length} bukti pembayaran siap diperiksa.
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        onClick={() => {
+                          go('validation')
+                          setShowNotifications(false)
+                        }}
+                        className="mt-3 block w-full rounded-xl bg-blue-50 py-2 text-center text-xs font-bold text-brand-700 hover:bg-blue-100 transition"
+                      >
+                        Buka Halaman Validasi
+                      </button>
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
 
-            <div className="hidden h-7 w-px bg-slate-200 sm:block" />
+                <div className="hidden h-7 w-px bg-slate-200 sm:block" />
+              </>
+            )}
 
             {/* Profile / Switcher Button */}
             {isAdminMode ? (
@@ -3031,10 +3040,10 @@ export default function App() {
             ) : (
               <button
                 onClick={() => go('login')}
-                className="flex items-center gap-2 rounded-xl bg-brand-700 hover:bg-brand-900 text-white px-3 py-2 text-xs font-bold transition shadow-xs"
+                className="inline-flex items-center gap-2 rounded-xl bg-brand-700 hover:bg-brand-900 text-white px-3.5 py-2 text-xs font-bold transition shadow-xs"
               >
                 <Lock size={13} />
-                <span className="hidden sm:inline">Login Admin</span>
+                <span>Login Admin</span>
               </button>
             )}
           </div>
@@ -3049,7 +3058,7 @@ export default function App() {
       {/* Applicant Detail Modal (Aksi Detail Simulasi) */}
       {selectedApplicantForDetail && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-xl rounded-2xl bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-5 sm:p-6 shadow-2xl">
             <div className="flex items-start justify-between border-b border-slate-100 pb-4">
               <div className="flex items-center gap-3">
                 <div className={`avatar ${selectedApplicantForDetail.tone} !h-12 !w-12 !text-base`}>
