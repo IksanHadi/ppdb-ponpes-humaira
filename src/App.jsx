@@ -4,11 +4,14 @@ import {
   Bell, Search, Menu, X, ChevronRight, ArrowUpRight, ArrowDownRight,
   GraduationCap, BookOpenCheck, Clock3, CheckCircle2, CircleAlert, FileText,
   UploadCloud, Download, Printer, Plus, Filter, CalendarDays, Phone, Mail,
-  ShieldCheck, Sparkles, Send, Eye, MoreHorizontal, CircleHelp, LogIn, LogOut, Home,
+  ShieldCheck, Sparkles, Send, Eye, EyeOff, MoreHorizontal, CircleHelp, LogIn, LogOut, Home,
   WalletCards, ClipboardList, Check, XCircle, Info, Copy, ArrowRight,
   RefreshCw, CheckCheck, MapPin, AlertTriangle, Globe, ArrowLeft, ExternalLink,
-  Award, Building2, HelpCircle, Lock, Shield
+  Award, Building2, HelpCircle, Lock, Shield, Instagram, Youtube
 } from 'lucide-react'
+import logoPonpes from './assets/logo-ponpes-humairah.png'
+import logoBanner from './assets/logo-yayasan-humaira-banner.png'
+import logoWhite from './assets/logo-yayasan-humaira-white.png'
 
 // Initial dummy applicants conforming to SOT §5
 const INITIAL_APPLICANTS = [
@@ -93,7 +96,6 @@ const santriNav = [
       ['Form Pendaftaran', 'register', ClipboardList],
       ['Upload Berkas', 'documents', UploadCloud],
       ['Form Pembayaran', 'payment', CreditCard],
-      ['Cetak Kartu Santri', 'card', Printer],
     ]
   }
 ]
@@ -106,6 +108,7 @@ const adminNav = [
       ['Dashboard Admin', 'dashboard', LayoutDashboard],
       ['Data Pendaftar', 'applicants', Users],
       ['Validasi Berkas & Bayar', 'validation', FileCheck2],
+      ['Cetak Kartu Santri', 'card', Printer],
       ['WhatsApp Gateway', 'whatsapp', MessageCircle],
       ['Laporan Rekapitulasi', 'reports', ChartNoAxesCombined],
     ]
@@ -353,29 +356,25 @@ function PublicLandingPage({ go }) {
 
       {/* Public Sticky Navbar Header */}
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 px-4 backdrop-blur-md md:px-8">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between">
+        <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4">
           {/* Brand Logo */}
-          <div className="flex items-center gap-3 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            <div className="brand-mark">
-              <GraduationCap size={24} />
-            </div>
-            <div>
-              <span className="text-xl font-extrabold tracking-tight text-slate-900">
-                humairah<span className="text-brand-700">.</span>
-              </span>
-              <p className="text-[10px] font-bold tracking-[.18em] text-slate-400 uppercase">
-                PONDOK PESANTREN ISLAM
-              </p>
-            </div>
-          </div>
+          <button
+            type="button"
+            aria-label="Kembali ke atas halaman Ponpes Humairah"
+            className="flex items-center py-1 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-lg"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          >
+            <img
+              src={logoBanner}
+              alt="Logo Yayasan Humaira - Pondok Pesantren Humairah"
+              className="h-10 sm:h-12 md:h-14 w-auto object-contain shrink-0"
+            />
+          </button>
 
           {/* Desktop Nav Links */}
           <nav className="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
             <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="text-brand-700 hover:text-brand-900 transition">
               Beranda
-            </button>
-            <button onClick={() => scrollTo('programs-section')} className="hover:text-brand-700 transition">
-              Program Santri
             </button>
             <button onClick={() => scrollTo('flow-section')} className="hover:text-brand-700 transition">
               Alur PPDB
@@ -387,23 +386,6 @@ function PublicLandingPage({ go }) {
               Keunggulan
             </button>
           </nav>
-
-          {/* Right Action Buttons */}
-          <div className="hidden sm:flex items-center gap-2.5">
-            <Button
-              variant="outline"
-              onClick={() => go('login')}
-              className="!border-slate-200 !text-slate-700 hover:!bg-slate-100 !px-3.5"
-            >
-              <Lock size={14} className="text-brand-700" /> Login Admin
-            </Button>
-            <Button
-              onClick={() => go('register')}
-              className="!bg-brand-700 !text-white hover:!bg-brand-900 font-bold shadow-sm"
-            >
-              Daftar Sekarang <ChevronRight size={16} />
-            </Button>
-          </div>
 
           {/* Mobile Hamburger */}
           <button
@@ -418,8 +400,14 @@ function PublicLandingPage({ go }) {
         {/* Mobile Dropdown Menu */}
         {mobileNavOpen && (
           <div className="border-t border-slate-100 py-4 px-2 space-y-2 lg:hidden">
-            <button onClick={() => scrollTo('programs-section')} className="block w-full text-left px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-blue-50 rounded-lg">
-              Program Santri
+            <button
+              onClick={() => {
+                setMobileNavOpen(false)
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+              }}
+              className="block w-full text-left px-3 py-2 text-sm font-semibold text-brand-700 hover:bg-blue-50 rounded-lg"
+            >
+              Beranda
             </button>
             <button onClick={() => scrollTo('flow-section')} className="block w-full text-left px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-blue-50 rounded-lg">
               Alur PPDB
@@ -430,259 +418,177 @@ function PublicLandingPage({ go }) {
             <button onClick={() => scrollTo('features-section')} className="block w-full text-left px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-blue-50 rounded-lg">
               Keunggulan
             </button>
-            <div className="pt-3 flex flex-col gap-2 border-t border-slate-100">
-              <Button onClick={() => go('register')} className="w-full">
-                Daftar Santri Baru
-              </Button>
-              <Button variant="outline" onClick={() => go('login')} className="w-full">
-                <Lock size={15} /> Login Panitia Admin
-              </Button>
-            </div>
           </div>
         )}
       </header>
 
       {/* Main Public Body Container */}
-      <main className="mx-auto max-w-7xl px-4 py-8 md:px-8 space-y-16">
+      <main className="mx-auto max-w-6xl px-4 py-8 md:px-8 md:py-10 space-y-12">
         {/* Hero Section */}
-        <section className="hero relative overflow-hidden rounded-[32px] p-8 text-white md:p-14 shadow-soft">
+        <section className="hero relative overflow-hidden rounded-[28px] p-7 text-white sm:p-10 md:p-12 shadow-soft">
           <div className="hero-orb orb-one" />
           <div className="hero-orb orb-two" />
-          <div className="relative z-10 max-w-2xl">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold backdrop-blur-sm">
-              <Sparkles size={14} className="text-sun" /> PENERIMAAN SANTRI BARU 2026/2027
-            </div>
-            <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
-              Mulai perjalanan ilmu dan adab bersama <span className="text-sun">Ponpes Humairah.</span>
-            </h1>
-            <p className="mt-6 text-sm leading-7 text-blue-100 md:text-base max-w-xl">
-              Mencetak generasi muslim pembelajar yang berakhlak mulia, hafal Al-Qur’an, fasih berbahasa Arab, dan unggul dalam prestasi akademik.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3.5">
-              <Button onClick={() => go('register')} className="!bg-sun !text-slate-900 hover:!bg-yellow-400 font-extrabold !px-6 !py-3">
-                Daftar Santri Baru <ChevronRight size={18} />
-              </Button>
-              <Button
-                variant="outline"
-                onClick={() => scrollTo('programs-section')}
-                className="!border-white/25 !bg-white/10 !text-white hover:!bg-white/20 backdrop-blur-sm !px-5"
-              >
-                Pelajari Program
-              </Button>
-            </div>
-            <div className="mt-10 flex flex-wrap gap-6 text-sm text-blue-100">
-              <span className="flex items-center gap-2">
-                <CheckCircle2 size={17} className="text-sun" /> Pendaftaran 100% Online
-              </span>
-              <span className="flex items-center gap-2">
-                <CheckCircle2 size={17} className="text-sun" /> Biaya Terbuka & Transparan
-              </span>
-              <span className="flex items-center gap-2">
-                <CheckCircle2 size={17} className="text-sun" /> Notifikasi WhatsApp Resmi
-              </span>
-            </div>
-          </div>
-
-          {/* Right Highlight Box */}
-          <div className="relative z-10 mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3 md:absolute md:bottom-12 md:right-12 md:mt-0 md:w-[320px] md:grid-cols-1">
-            <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
-              <p className="text-xs text-blue-100">Gelombang Aktif</p>
-              <p className="mt-1 text-lg font-bold text-white">Gelombang 1</p>
-              <p className="mt-1 text-xs text-blue-200">1 Oktober – 30 November 2026</p>
-            </div>
-            <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
-              <p className="text-xs text-blue-100">Pilihan Jenjang</p>
-              <p className="mt-1 text-lg font-bold text-white">3 Program Unggulan</p>
-              <p className="mt-1 text-xs text-blue-200">Tahfidz, Reguler & Bahasa Arab</p>
-            </div>
-            <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
-              <p className="text-xs text-blue-100">Kemudahan Layanan</p>
-              <p className="mt-1 text-lg font-bold text-white">4 Langkah Mandiri</p>
-              <p className="mt-1 text-xs text-blue-200">Formulir, Berkas, Pembayaran, Kartu</p>
-            </div>
-          </div>
-        </section>
-
-        {/* Programs Section */}
-        <section id="programs-section" className="scroll-mt-28">
-          <SectionTitle
-            eyebrow="Pilihan Pendidikan"
-            title="Program Pendidikan Ponpes Humairah"
-            desc="Dirancang komprehensif untuk membimbing potensi spiritual, intelektual, dan bahasa santri secara seimbang."
-          />
-          <div className="grid gap-6 md:grid-cols-3">
-            {[
-              {
-                title: 'Tahfidz Al-Qur’an',
-                desc: 'Bimbingan intensif hafalan 30 juz bersanad, tahsin makharijul huruf, penguatan muraja’ah berkala, dan pembiasaan adab Qur’ani.',
-                icon: BookOpenCheck,
-                quota: 'Kuota: 60 Santri',
-                highlights: ['Target 30 Juz Bersanad', 'Ujian Tasmi’ Terbuka', 'Karantina Tahfidz'],
-              },
-              {
-                title: 'Program Reguler',
-                desc: 'Pendidikan terpadu perpaduan kurikulum nasional Kemenag/Kemendikbud dan kurikulum kepesantrenan untuk bekal studi lanjutan.',
-                icon: GraduationCap,
-                quota: 'Kuota: 90 Santri',
-                highlights: ['Kurikulum Nasional Unggul', 'Bahasa Asing & Sains', 'Ekstrakurikuler Pilihan'],
-              },
-              {
-                title: 'Bahasa Arab Intensif',
-                desc: 'Penguasaan kaidah nahwu, shorof, percakapan harian aktif, serta kajian literatur kitab kuning klasik dan kontemporer.',
-                icon: MessageCircle,
-                quota: 'Kuota: 30 Santri',
-                highlights: ['Bi’ah Lughawiyyah (Lingkungan Bahasa)', 'Kajian Kitab Kuning', 'Debat & Pidato Bahasa'],
-              },
-            ].map((item) => (
-              <div className="panel p-7 flex flex-col justify-between hover:border-brand-400 transition hover:shadow-md" key={item.title}>
-                <div>
-                  <div className="mb-4 inline-flex rounded-2xl bg-blue-50 p-3.5 text-brand-700">
-                    <item.icon size={26} />
-                  </div>
-                  <h3 className="font-bold text-xl text-slate-900">{item.title}</h3>
-                  <p className="mt-2.5 text-sm leading-6 text-slate-500">{item.desc}</p>
-
-                  <div className="mt-5 space-y-2 border-t border-slate-100 pt-4">
-                    {item.highlights.map((h) => (
-                      <div key={h} className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                        <Check size={14} className="text-emerald-600 shrink-0" />
-                        <span>{h}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-5">
-                    <Badge kind="blue">{item.quota}</Badge>
-                  </div>
-                </div>
+          <div className="relative z-10 grid gap-8 lg:grid-cols-[1fr_310px] lg:items-center">
+            <div className="max-w-2xl">
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold backdrop-blur-sm">
+                <Sparkles size={14} className="text-sun" /> PENERIMAAN SANTRI BARU 2026/2027
+              </div>
+              <h1 className="text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl">
+                Mulai perjalanan ilmu dan adab bersama <span className="text-sun">Ponpes Humairah.</span>
+              </h1>
+              <p className="mt-5 text-sm leading-7 text-blue-100 md:text-base max-w-xl">
+                Mencetak generasi muslim pembelajar yang berakhlak mulia, hafal Al-Qur’an, fasih berbahasa Arab, dan unggul dalam prestasi akademik.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Button onClick={() => go('register')} className="!bg-sun !text-slate-900 hover:!bg-yellow-400 font-extrabold !px-6 !py-3">
+                  Daftar Santri Baru <ChevronRight size={18} />
+                </Button>
                 <Button
-                  onClick={() => go('register')}
-                  className="mt-7 w-full !bg-brand-700 !text-white hover:!bg-brand-900 font-bold"
+                  variant="outline"
+                  onClick={() => scrollTo('flow-section')}
+                  className="!border-white/25 !bg-white/10 !text-white hover:!bg-white/20 backdrop-blur-sm !px-5 !py-3"
                 >
-                  Pilih Program Ini <ChevronRight size={16} />
+                  Pelajari Alur PPDB
                 </Button>
               </div>
-            ))}
+              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-xs sm:text-sm text-blue-100">
+                <span className="flex items-center gap-2">
+                  <CheckCircle2 size={16} className="text-sun shrink-0" /> Pendaftaran 100% Online
+                </span>
+                <span className="flex items-center gap-2">
+                  <CheckCircle2 size={16} className="text-sun shrink-0" /> Biaya Terbuka & Transparan
+                </span>
+                <span className="flex items-center gap-2">
+                  <CheckCircle2 size={16} className="text-sun shrink-0" /> Notifikasi WhatsApp Resmi
+                </span>
+              </div>
+            </div>
+
+            {/* Right Highlight Box */}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">
+              <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-blue-200">Gelombang Aktif</p>
+                <p className="mt-1 text-base font-bold text-white">Gelombang 1</p>
+                <p className="mt-0.5 text-xs text-blue-100/90">1 Oktober – 30 November 2026</p>
+              </div>
+              <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-blue-200">Pilihan Jenjang</p>
+                <p className="mt-1 text-base font-bold text-white">3 Program Unggulan</p>
+                <p className="mt-0.5 text-xs text-blue-100/90">Tahfidz, Reguler & Bahasa Arab</p>
+              </div>
+              <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-blue-200">Kemudahan Layanan</p>
+                <p className="mt-1 text-base font-bold text-white">4 Langkah Mandiri</p>
+                <p className="mt-0.5 text-xs text-blue-100/90">Formulir, Berkas, Pembayaran, Kartu</p>
+              </div>
+            </div>
           </div>
         </section>
 
         {/* 4-Step Registration Flow */}
-        <section id="flow-section" className="scroll-mt-28 panel p-7 md:p-10">
+        <section id="flow-section" className="scroll-mt-28 panel p-7 md:p-9">
           <SectionTitle
             eyebrow="Panduan Pendaftaran"
-            title="Alur Pendaftaran Calon Santri Baru"
+            title="Alur Pendaftaran Santri Baru"
             desc="Empat langkah mudah registrasi online calon santri dari formulir hingga pencetakan kartu tanda peserta."
           />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 mt-8">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 step: '01',
                 title: 'Isi Formulir',
-                desc: 'Lengkapi biodata diri calon santri, data orang tua/wali, dan tentukan pilihan program studi.',
-                target: 'register',
-                btnText: 'Buka Formulir',
+                desc: 'Lengkapi biodata diri calon santri, asal sekolah, dan nomor kontak orang tua/wali.',
               },
               {
                 step: '02',
                 title: 'Upload Dokumen',
                 desc: 'Unggah file pas foto, scan Kartu Keluarga, Akta Kelahiran, dan dokumen keterangan sekolah asal.',
-                target: 'documents',
-                btnText: 'Upload Berkas',
               },
               {
                 step: '03',
                 title: 'Pembayaran Formulir',
                 desc: 'Transfer biaya pendaftaran sebesar Rp150.000 ke rekening resmi atau scan QRIS dan unggah bukti transfer.',
-                target: 'payment',
-                btnText: 'Lihat Tagihan',
               },
               {
                 step: '04',
                 title: 'Cetak Kartu Tanda Masuk',
                 desc: 'Dapatkan kartu tanda peserta PPDB resmi ber-QR code untuk dibawa saat jadwal observasi/wawancara.',
-                target: 'card',
-                btnText: 'Pratinjau Kartu',
               },
             ].map((s) => (
               <div
                 key={s.step}
-                className="flex flex-col justify-between rounded-2xl border border-slate-100 bg-slate-50/70 p-6 hover:bg-blue-50/40 hover:border-blue-200 transition"
+                className="flex flex-col rounded-2xl border border-slate-200/70 bg-slate-50/70 p-5"
               >
-                <div>
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-700 text-base font-bold text-white mb-4 shadow-sm">
-                    {s.step}
-                  </div>
-                  <h4 className="font-bold text-slate-900 text-base">{s.title}</h4>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-500">{s.desc}</p>
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-700 text-sm font-bold text-white mb-4 shadow-sm">
+                  {s.step}
                 </div>
-                <button
-                  onClick={() => go(s.target)}
-                  className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 hover:text-brand-900"
-                >
-                  {s.btnText} <ArrowRight size={13} />
-                </button>
+                <h4 className="font-bold text-slate-900 text-sm md:text-base">{s.title}</h4>
+                <p className="mt-2 text-xs leading-relaxed text-slate-500">{s.desc}</p>
               </div>
             ))}
           </div>
         </section>
 
         {/* Fees and Requirements */}
-        <section id="fees-section" className="scroll-mt-28 grid gap-6 lg:grid-cols-2">
-          <div className="panel p-7 md:p-8">
-            <SectionTitle
-              eyebrow="Transparansi Biaya"
-              title="Rincian Biaya Pendaftaran Formulir"
-              desc="Biaya resmi untuk seleksi masuk calon santri baru Ponpes Humairah."
-            />
-            <div className="divide-y divide-slate-100 rounded-2xl border border-slate-100 bg-slate-50/70 p-5 mt-5">
-              <div className="flex justify-between py-2.5 text-sm text-slate-600">
-                <span>Biaya Formulir Pendaftaran PPDB</span>
-                <span className="font-semibold text-slate-900">Rp 100.000</span>
-              </div>
-              <div className="flex justify-between py-2.5 text-sm text-slate-600">
-                <span>Administrasi Berkas & Ujian Observasi</span>
-                <span className="font-semibold text-slate-900">Rp 50.000</span>
-              </div>
-              <div className="flex justify-between pt-3.5 text-base font-bold text-brand-700">
-                <span>Total Biaya Awal</span>
-                <span>Rp 150.000</span>
+        <section id="fees-section" className="scroll-mt-28 grid gap-6 lg:grid-cols-2 items-stretch">
+          <div className="panel p-7 md:p-8 flex flex-col justify-between">
+            <div>
+              <SectionTitle
+                eyebrow="Transparansi Biaya"
+                title="Rincian Biaya Pendaftaran Formulir"
+                desc="Biaya resmi untuk seleksi masuk calon santri baru Ponpes Humairah."
+              />
+              <div className="divide-y divide-slate-200/70 rounded-2xl border border-slate-200/70 bg-slate-50/70 p-5">
+                <div className="flex items-center justify-between gap-4 py-3 text-sm text-slate-600">
+                  <span>Biaya Formulir Pendaftaran PPDB</span>
+                  <span className="font-semibold text-slate-900 shrink-0">Rp 100.000</span>
+                </div>
+                <div className="flex items-center justify-between gap-4 py-3 text-sm text-slate-600">
+                  <span>Administrasi Berkas & Ujian Observasi</span>
+                  <span className="font-semibold text-slate-900 shrink-0">Rp 50.000</span>
+                </div>
+                <div className="flex items-center justify-between gap-4 pt-3.5 text-base font-bold text-brand-700">
+                  <span>Total Biaya Awal</span>
+                  <span className="shrink-0">Rp 150.000</span>
+                </div>
               </div>
             </div>
-            <p className="mt-4 text-xs text-slate-400">
-              *Biaya daftar ulang (uang pangkal dan SPP) diinformasikan setelah pengumuman hasil kelulusan observasi.
-            </p>
-            <Button onClick={() => go('payment')} className="mt-6">
-              Lihat Tata Cara Pembayaran <ChevronRight size={16} />
-            </Button>
+            <div className="mt-6 rounded-xl border border-blue-100 bg-blue-50/60 px-4 py-3 text-xs leading-relaxed text-slate-600">
+              <strong className="text-brand-700">Catatan:</strong> Biaya daftar ulang (uang pangkal dan SPP) diinformasikan setelah pengumuman hasil kelulusan observasi.
+            </div>
           </div>
 
-          <div className="panel p-7 md:p-8">
-            <SectionTitle
-              eyebrow="Persyaratan Santri"
-              title="Persyaratan Dokumen & Berkas"
-              desc="Dokumen yang perlu disiapkan oleh calon santri dan orang tua/wali."
-            />
-            <ul className="mt-5 space-y-3.5 text-sm text-slate-600">
-              <li className="flex items-start gap-3">
-                <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
-                <span>Pas foto resmi santri terbaru ukuran 3x4 latar belakang merah/biru (format JPG/PNG).</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
-                <span>Scan / foto asli Kartu Keluarga (KK) yang masih berlaku.</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
-                <span>Scan / foto asli Akta Kelahiran calon santri.</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
-                <span>Scan Ijazah atau Surat Keterangan Lulus (SKL) dari sekolah/madrasah asal.</span>
-              </li>
-            </ul>
-            <Button variant="outline" onClick={() => go('documents')} className="mt-6">
-              Upload Berkas Sekarang <ChevronRight size={16} />
-            </Button>
+          <div className="panel p-7 md:p-8 flex flex-col justify-between">
+            <div>
+              <SectionTitle
+                eyebrow="Persyaratan Santri"
+                title="Persyaratan Dokumen & Berkas"
+                desc="Dokumen yang perlu disiapkan oleh calon santri dan orang tua/wali."
+              />
+              <ul className="space-y-3.5 text-sm text-slate-600">
+                <li className="flex items-start gap-3">
+                  <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
+                  <span>Pas foto resmi santri terbaru ukuran 3x4 latar belakang merah/biru (format JPG/PNG).</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
+                  <span>Scan / foto asli Kartu Keluarga (KK) yang masih berlaku.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
+                  <span>Scan / foto asli Akta Kelahiran calon santri.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
+                  <span>Scan Ijazah atau Surat Keterangan Lulus (SKL) dari sekolah/madrasah asal.</span>
+                </li>
+              </ul>
+            </div>
+            <div className="mt-6 pt-2">
+              <Button variant="outline" onClick={() => go('documents')}>
+                Upload Berkas Sekarang <ChevronRight size={16} />
+              </Button>
+            </div>
           </div>
         </section>
 
@@ -693,7 +599,7 @@ function PublicLandingPage({ go }) {
             title="Mengapa Memilih Ponpes Humairah?"
             desc="Lingkungan islami asri dan asatidz berpengalaman untuk membentuk generasi tangguh."
           />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 mt-6">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 title: 'Asatidz Berkompeten',
@@ -707,7 +613,7 @@ function PublicLandingPage({ go }) {
               },
               {
                 title: 'Lingkungan Kondusif',
-                desc: 'Lokasi pesantren di Cisarua, Bogor dengan udara sejuk, asri, dan jauh dari kebisingan kota.',
+                desc: 'Lokasi pesantren di Bojonggede, Kabupaten Bogor dengan lingkungan asri, nyaman, dan kondusif untuk belajar.',
                 icon: Building2,
               },
               {
@@ -716,8 +622,8 @@ function PublicLandingPage({ go }) {
                 icon: ShieldCheck,
               },
             ].map((f) => (
-              <div className="panel p-6" key={f.title}>
-                <div className="mb-4 inline-flex rounded-xl bg-blue-50 p-3 text-brand-700">
+              <div className="panel p-6 flex flex-col" key={f.title}>
+                <div className="mb-4 inline-flex w-fit rounded-xl bg-blue-50 p-3 text-brand-700">
                   <f.icon size={22} />
                 </div>
                 <h4 className="font-bold text-slate-900 text-base">{f.title}</h4>
@@ -727,97 +633,125 @@ function PublicLandingPage({ go }) {
           </div>
         </section>
 
-        {/* Call to Action Banner */}
-        <section className="panel flex flex-col items-start justify-between gap-6 p-8 md:flex-row md:items-center md:p-12 bg-gradient-to-r from-brand-900 via-brand-700 to-blue-600 text-white shadow-soft rounded-[28px]">
-          <div>
-            <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-bold text-sun">
+        {/* Info Banner */}
+        <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-r from-brand-900 via-brand-700 to-blue-600 px-6 py-10 text-center text-white shadow-soft md:px-12 md:py-12">
+          <div className="relative z-10 mx-auto max-w-2xl">
+            <span className="inline-block rounded-full border border-white/20 bg-white/15 px-3.5 py-1 text-xs font-bold tracking-wide text-sun">
               KUOTA TERBATAS GELOMBANG 1
             </span>
-            <h3 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">
+            <h3 className="mt-4 text-2xl font-black tracking-tight sm:text-3xl">
               Daftarkan Putra-Putri Anda Hari Ini
             </h3>
-            <p className="mt-2 text-sm text-blue-100 max-w-xl">
-              Dapatkan prioritas seleksi dan bimbingan langsung dari tim panitia penerimaan santri baru.
+            <p className="mt-2.5 text-sm leading-relaxed text-blue-100">
+              Dapatkan prioritas seleksi dan bimbingan langsung dari tim panitia penerimaan santri baru Pondok Pesantren Humairah.
             </p>
-          </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
-            <Button
-              onClick={() => go('register')}
-              className="!bg-sun !text-slate-900 hover:!bg-yellow-400 font-extrabold !px-6 !py-3"
-            >
-              Mulai Pendaftaran Online <ChevronRight size={17} />
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => go('login')}
-              className="!border-white/30 !bg-white/10 !text-white hover:!bg-white/20"
-            >
-              Portal Panitia PPDB
-            </Button>
           </div>
         </section>
       </main>
 
       {/* Public Footer */}
-      <footer className="border-t border-slate-200/80 bg-white px-5 py-12 md:px-8 mt-16">
-        <div className="mx-auto max-w-7xl grid gap-8 md:grid-cols-4">
-          <div className="md:col-span-2 space-y-4">
+      <footer className="border-t border-slate-200/80 bg-white px-5 py-12 md:px-8 mt-12">
+        <div className="mx-auto max-w-6xl grid gap-8 md:grid-cols-12">
+          {/* Brand & Alamat */}
+          <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="brand-mark">
-                <GraduationCap size={22} />
-              </div>
-              <span className="text-xl font-black text-slate-900">Ponpes Humairah</span>
+              <img
+                src={logoPonpes}
+                alt="Logo Ponpes Humairah"
+                className="h-10 w-10 object-contain shrink-0"
+              />
+              <span className="text-lg font-extrabold tracking-tight text-brand-700 uppercase">
+                PONPES HUMAIRAH
+              </span>
             </div>
-            <p className="text-xs text-slate-500 leading-relaxed max-w-md">
+            <p className="text-xs text-slate-500 leading-relaxed max-w-sm">
               Pondok Pesantren Islam Humairah menyelenggarakan pendidikan santri berbasis tahfidz Al-Qur’an, adab islami, dan keilmuan kontemporer.
             </p>
-            <div className="text-xs text-slate-500 space-y-1">
-              <p className="flex items-center gap-2">
-                <MapPin size={14} className="text-brand-600 shrink-0" /> Jl. Pesantren No. 12, Cisarua, Bogor, Jawa Barat
-              </p>
-              <p className="flex items-center gap-2">
-                <Phone size={14} className="text-brand-600 shrink-0" /> WhatsApp Panitia: 0812-3456-7890 (08.00 - 16.00 WIB)
-              </p>
-            </div>
+            <p className="flex items-start gap-2 text-xs text-slate-500">
+              <MapPin size={14} className="text-brand-600 shrink-0 mt-0.5" />
+              <span>Kp. Parakan Jati No. 1, RT 04/RW 04, Desa Susukan, Kecamatan Bojonggede, Kabupaten Bogor, Jawa Barat 16920</span>
+            </p>
           </div>
 
-          <div>
-            <h4 className="font-bold text-slate-900 text-sm mb-3">Tautan Calon Santri</h4>
-            <ul className="space-y-2 text-xs text-slate-500">
-              <li>
-                <button onClick={() => go('register')} className="hover:text-brand-700">Form Pendaftaran</button>
-              </li>
-              <li>
-                <button onClick={() => go('documents')} className="hover:text-brand-700">Upload Dokumen</button>
-              </li>
-              <li>
-                <button onClick={() => go('payment')} className="hover:text-brand-700">Instruksi Pembayaran</button>
-              </li>
-              <li>
-                <button onClick={() => go('card')} className="hover:text-brand-700">Cetak Kartu Santri</button>
-              </li>
+          {/* Informasi Kontak */}
+          <div className="md:col-span-4">
+            <h4 className="font-bold text-slate-900 text-sm mb-3">Informasi Kontak</h4>
+            <p className="text-xs text-slate-400 mb-3">Hubungi panitia PPDB melalui nomor berikut:</p>
+            <ul className="space-y-2.5 text-xs text-slate-600">
+              {[
+                '+62 858-1090-0426',
+                '+62 812-1811-5762',
+                '+62 857-1137-9568',
+              ].map((num) => (
+                <li key={num}>
+                  <a
+                    href={`tel:${num.replace(/[^+\d]/g, '')}`}
+                    className="inline-flex items-center gap-2.5 hover:text-brand-700 transition font-medium"
+                  >
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 text-brand-700 shrink-0">
+                      <Phone size={13} />
+                    </span>
+                    <span>{num}</span>
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
-          <div>
-            <h4 className="font-bold text-slate-900 text-sm mb-3">Akses Panitia</h4>
-            <ul className="space-y-2 text-xs text-slate-500">
+          {/* Media Sosial */}
+          <div className="md:col-span-3">
+            <h4 className="font-bold text-slate-900 text-sm mb-3">Media Sosial</h4>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">
+              Instagram
+            </p>
+            <ul className="space-y-2 text-xs text-slate-600">
               <li>
-                <button onClick={() => go('login')} className="hover:text-brand-700 font-semibold text-brand-700 flex items-center gap-1.5">
-                  <Lock size={13} /> Login Panitia Admin
-                </button>
+                <a
+                  href="https://www.instagram.com/pesantren_humaira/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 hover:text-brand-700 transition font-medium"
+                >
+                  <Instagram size={14} className="text-pink-600 shrink-0" />
+                  <span>@pesantren_humaira</span>
+                  <ExternalLink size={11} className="text-slate-400" />
+                </a>
               </li>
               <li>
-                <button onClick={() => go('dashboard')} className="hover:text-brand-700">Dashboard PPDB</button>
+                <a
+                  href="https://www.instagram.com/mts.humaira/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 hover:text-brand-700 transition font-medium"
+                >
+                  <Instagram size={14} className="text-pink-600 shrink-0" />
+                  <span>@mts.humaira</span>
+                  <ExternalLink size={11} className="text-slate-400" />
+                </a>
               </li>
+            </ul>
+
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mt-4 mb-2">
+              YouTube
+            </p>
+            <ul className="space-y-2 text-xs text-slate-600">
               <li>
-                <button onClick={() => go('reports')} className="hover:text-brand-700">Laporan Rekapitulasi</button>
+                <a
+                  href="https://www.youtube.com/@humaira_media"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 hover:text-brand-700 transition font-medium"
+                >
+                  <Youtube size={14} className="text-rose-600 shrink-0" />
+                  <span>Humaira Media</span>
+                  <ExternalLink size={11} className="text-slate-400" />
+                </a>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mx-auto max-w-7xl border-t border-slate-100 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-3">
+        <div className="mx-auto max-w-6xl border-t border-slate-100 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-3">
           <p>© 2026 PPDB Ponpes Humairah · Prototype Front-End SOT v0.1.0</p>
           <div className="flex gap-4">
             <span>Privasi & Keamanan (Simulasi)</span>
@@ -832,14 +766,85 @@ function PublicLandingPage({ go }) {
 // ----------------------------------------------------
 // F07: Login Admin (Dedicated Standalone Screen)
 // ----------------------------------------------------
+const DEMO_ADMIN_EMAIL = 'admin@gmail.com'
+const DEMO_ADMIN_PASS = 'hm123'
+const MAX_LOGIN_ATTEMPTS = 3
+const LOCKOUT_SECONDS = 30
+
 function Login({ go, onLoginSuccess }) {
-  const [email, setEmail] = useState('admin@humairah.sch.id')
-  const [pass, setPass] = useState('admin123')
+  const [email, setEmail] = useState('')
+  const [pass, setPass] = useState('')
+  const [showPass, setShowPass] = useState(false)
+  const [errorMsg, setErrorMsg] = useState('')
+  const [failedAttempts, setFailedAttempts] = useState(0)
+  const [lockSeconds, setLockSeconds] = useState(0)
   const [showForgotModal, setShowForgotModal] = useState(false)
+
+  useEffect(() => {
+    if (lockSeconds <= 0) return
+    const timer = setInterval(() => {
+      setLockSeconds((prev) => {
+        if (prev <= 1) {
+          setFailedAttempts(0)
+          setErrorMsg('')
+          return 0
+        }
+        return prev - 1
+      })
+    }, 1000)
+    return () => clearInterval(timer)
+  }, [lockSeconds])
+
+  const isLocked = lockSeconds > 0
 
   const handleLogin = (e) => {
     e.preventDefault()
-    onLoginSuccess?.()
+    if (isLocked) return
+
+    const cleanEmail = email.trim().toLowerCase()
+    const cleanPass = pass.trim()
+
+    if (!cleanEmail || !cleanPass) {
+      setErrorMsg('Harap lengkapi alamat email dan kata sandi terlebih dahulu.')
+      return
+    }
+
+    const emailMatch = cleanEmail === DEMO_ADMIN_EMAIL
+    const passMatch = cleanPass === DEMO_ADMIN_PASS
+
+    if (emailMatch && passMatch) {
+      setErrorMsg('')
+      setFailedAttempts(0)
+      onLoginSuccess?.()
+      return
+    }
+
+    const nextAttempts = failedAttempts + 1
+    setFailedAttempts(nextAttempts)
+    setPass('')
+
+    if (nextAttempts >= MAX_LOGIN_ATTEMPTS) {
+      setLockSeconds(LOCKOUT_SECONDS)
+      setErrorMsg(
+        `Terlalu banyak percobaan gagal (${MAX_LOGIN_ATTEMPTS} kali). Demi keamanan, formulir login dikunci sementara selama ${LOCKOUT_SECONDS} detik.`
+      )
+      return
+    }
+
+    const remaining = MAX_LOGIN_ATTEMPTS - nextAttempts
+    if (emailMatch && !passMatch) {
+      setErrorMsg(
+        `Kata sandi yang Anda masukkan salah. Silakan masukkan kata sandi yang benar. (Sisa percobaan: ${remaining})`
+      )
+    } else if (!emailMatch && passMatch) {
+      setErrorMsg(
+        `Alamat email admin tidak sesuai. Silakan masukkan email panitia yang benar. (Sisa percobaan: ${remaining})`
+      )
+    } else {
+      setErrorMsg(
+        `Email dan kata sandi yang Anda masukkan salah. Silakan masukkan email dan kata sandi yang benar. (Sisa percobaan: ${remaining})`
+      )
+    }
   }
 
   return (
@@ -861,63 +866,128 @@ function Login({ go, onLoginSuccess }) {
       </div>
 
       {/* Main Login Box */}
-      <div className="mx-auto my-auto grid max-w-4xl w-full overflow-hidden rounded-[32px] bg-white shadow-soft md:grid-cols-2 border border-slate-100">
+      <div className="mx-auto my-auto grid max-w-4xl w-full overflow-hidden rounded-[28px] bg-white shadow-soft md:grid-cols-2 border border-slate-200/70">
         {/* Left Side Art / Branding */}
-        <div className="login-art p-8 text-white md:p-12 flex flex-col justify-between">
+        <div className="login-art p-8 text-white md:p-11 flex flex-col justify-between">
           <div>
-            <div className="inline-flex rounded-2xl bg-white/15 p-3.5 backdrop-blur-xs">
-              <ShieldCheck size={32} className="text-sun" />
+            <div className="pb-6 border-b border-white/15">
+              <img
+                src={logoWhite}
+                alt="Logo Yayasan Humaira - Ponpes Humairah"
+                className="h-14 sm:h-16 w-auto max-w-full object-contain"
+              />
             </div>
-            <h2 className="mt-8 text-3xl font-extrabold tracking-tight">Portal Panitia PPDB</h2>
+
+            <h2 className="mt-7 text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Portal Panitia PPDB
+            </h2>
             <p className="mt-3 text-sm leading-6 text-blue-100">
-              Sistem manajemen internal penerimaan santri baru Pondok Pesantren Humairah tahun ajaran 2026/2027.
+              Sistem manajemen internal penerimaan santri baru Pondok Pesantren Humairah Tahun Ajaran 2026/2027.
             </p>
 
-            <div className="mt-10 space-y-4 text-sm text-blue-100">
+            <div className="mt-8 space-y-3.5 text-sm text-blue-100">
               <p className="flex items-center gap-3">
-                <CheckCircle2 size={18} className="text-sun shrink-0" />
-                Monitoring pendaftar harian terpusat
+                <CheckCircle2 size={17} className="text-sun shrink-0" />
+                Pemantauan pendaftar harian secara terpusat
               </p>
               <p className="flex items-center gap-3">
-                <CheckCircle2 size={18} className="text-sun shrink-0" />
-                Validasi berkas & bukti transfer santri
+                <CheckCircle2 size={17} className="text-sun shrink-0" />
+                Verifikasi berkas, pembayaran &amp; cetak kartu santri
               </p>
               <p className="flex items-center gap-3">
-                <CheckCircle2 size={18} className="text-sun shrink-0" />
-                Simulasi pesan WhatsApp gateway resmi
+                <CheckCircle2 size={17} className="text-sun shrink-0" />
+                Notifikasi WhatsApp &amp; laporan rekapitulasi PPDB
               </p>
             </div>
           </div>
 
-          <div className="mt-8 rounded-2xl bg-white/10 p-4 text-xs text-blue-100 border border-white/10">
-            <span className="font-bold text-sun">Akses Akun Demo:</span> Kredensial telah disiapkan otomatis di form samping untuk pengujian antarmuka.
+          <div className="mt-8 rounded-2xl bg-white/10 p-4 text-xs leading-relaxed text-blue-100 border border-white/15">
+            <p className="flex items-center gap-1.5 font-bold text-sun mb-1">
+              <ShieldCheck size={15} /> Proteksi Akses Panitia
+            </p>
+            Hanya panitia resmi yang dapat masuk ke panel manajemen. Percobaan login gagal dibatasi maksimal {MAX_LOGIN_ATTEMPTS} kali.
           </div>
         </div>
 
         {/* Right Form */}
-        <form className="p-8 md:p-12 flex flex-col justify-between" onSubmit={handleLogin}>
+        <form className="p-8 md:p-11 flex flex-col justify-between" onSubmit={handleLogin} noValidate>
           <div>
-            <div className="mb-8">
-              <h3 className="text-2xl font-bold text-slate-900">ADMIN HUMAIRA</h3>
-              <p className="mt-1 text-xs text-slate-500">Gunakan kredensial admin Anda untuk mengelola data pendaftar.</p>
+            <div className="mb-7">
+              <h3 className="text-2xl font-extrabold tracking-tight text-slate-900">ADMIN HUMAIRA</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+                Masukkan email dan kata sandi panitia untuk mengakses panel pengelolaan data pendaftar.
+              </p>
             </div>
 
+            {/* Error / Lockout Alert */}
+            {errorMsg && (
+              <div
+                role="alert"
+                className="mb-5 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs leading-relaxed text-rose-800"
+              >
+                <AlertTriangle size={16} className="text-rose-600 shrink-0 mt-0.5" />
+                <div className="flex-1">
+                  <p className="font-bold text-rose-900">
+                    {isLocked ? 'Akses Dikunci Sementara' : 'Autentikasi Gagal'}
+                  </p>
+                  <p className="mt-0.5">
+                    {isLocked
+                      ? `Terlalu banyak percobaan gagal. Silakan tunggu ${lockSeconds} detik sebelum mencoba kembali.`
+                      : errorMsg}
+                  </p>
+                </div>
+              </div>
+            )}
+
             <div className="space-y-4">
-              <Field
-                label="Email Panitia PPDB"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-              <Field
-                label="Kata Sandi"
-                type="password"
-                placeholder="Masukkan kata sandi"
-                value={pass}
-                onChange={(e) => setPass(e.target.value)}
-                required
-              />
+              <label className="block">
+                <span className="mb-1.5 block text-sm font-medium text-slate-700">
+                  Email Admin <span className="text-rose-500">*</span>
+                </span>
+                <input
+                  className="field disabled:bg-slate-100 disabled:text-slate-400"
+                  type="email"
+                  autoComplete="username"
+                  placeholder="admin@gmail.com"
+                  value={email}
+                  disabled={isLocked}
+                  onChange={(e) => {
+                    setEmail(e.target.value)
+                    if (errorMsg) setErrorMsg('')
+                  }}
+                  required
+                />
+              </label>
+
+              <label className="block">
+                <span className="mb-1.5 block text-sm font-medium text-slate-700">
+                  Kata Sandi <span className="text-rose-500">*</span>
+                </span>
+                <div className="relative">
+                  <input
+                    className="field pr-11 disabled:bg-slate-100 disabled:text-slate-400"
+                    type={showPass ? 'text' : 'password'}
+                    autoComplete="current-password"
+                    placeholder="Masukkan kata sandi"
+                    value={pass}
+                    disabled={isLocked}
+                    onChange={(e) => {
+                      setPass(e.target.value)
+                      if (errorMsg) setErrorMsg('')
+                    }}
+                    required
+                  />
+                  <button
+                    type="button"
+                    disabled={isLocked}
+                    onClick={() => setShowPass((v) => !v)}
+                    aria-label={showPass ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition disabled:opacity-50"
+                  >
+                    {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </button>
+                </div>
+              </label>
             </div>
 
             <div className="mt-4 flex items-center justify-between text-xs">
@@ -934,14 +1004,20 @@ function Login({ go, onLoginSuccess }) {
               </button>
             </div>
 
-            <Button type="submit" className="mt-6 w-full !py-3">
-              Masuk ke Dashboard Admin <ChevronRight size={17} />
+            <Button type="submit" disabled={isLocked} className="mt-6 w-full !py-3">
+              {isLocked ? (
+                <>Terkunci ({lockSeconds} dtk)</>
+              ) : (
+                <>
+                  Masuk ke Dashboard Admin <ChevronRight size={17} />
+                </>
+              )}
             </Button>
           </div>
 
           <div className="mt-8 border-t border-slate-100 pt-4 text-center">
             <p className="text-[11px] leading-relaxed text-slate-400">
-              Simulasi autentikasi front-end lokal. Data kredensial tidak dikirimkan ke server nyata (SOT §8).
+              Simulasi validasi &amp; proteksi login front-end lokal. Belum terhubung ke server autentikasi backend (SOT §8).
             </p>
           </div>
         </form>
@@ -955,8 +1031,8 @@ function Login({ go, onLoginSuccess }) {
               <Lock size={18} className="text-brand-700" /> Pemulihan Kata Sandi
             </h4>
             <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
-              Pada tahap prototype UI ini, sistem autentikasi riil dan reset password belum terhubung ke backend server
-              (sesuai batasan SOT §8: Di luar scope). Anda dapat langsung mengklik tombol <strong>Masuk ke Dashboard Admin</strong> menggunakan kredensial dummy yang telah terisi.
+              Pada tahap prototype front-end ini, fitur reset kata sandi melalui email server belum diaktifkan (sesuai batasan SOT §8).
+              Silakan hubungi koordinator panitia PPDB Ponpes Humairah untuk bantuan akses akun admin.
             </p>
             <div className="mt-5 flex justify-end">
               <Button onClick={() => setShowForgotModal(false)}>Mengerti</Button>
@@ -982,7 +1058,6 @@ function Register({ go, onAddApplicant }) {
     nik: '',
     birth: '',
     gender: 'Laki-laki',
-    program: 'Tahfidz Al-Qur’an',
     phone: '',
     email: '',
     school: '',
@@ -1011,7 +1086,7 @@ function Register({ go, onAddApplicant }) {
       id: newId,
       name: form.name,
       nik: form.nik || '3201000000000000',
-      program: form.program || 'Reguler',
+      program: 'Reguler',
       date: 'Hari ini',
       status: 'Menunggu',
       payment: 'Menunggu',
@@ -1027,9 +1102,9 @@ function Register({ go, onAddApplicant }) {
   }
 
   return (
-    <>
+    <div className="mx-auto max-w-4xl">
       <SectionTitle
-        eyebrow="Langkah 1 dari 4"
+        eyebrow="Langkah 1 dari 3"
         title="Formulir Pendaftaran Calon Santri"
         desc="Isi identitas calon santri dan nomor kontak orang tua/wali dengan data simulasi."
       />
@@ -1056,15 +1131,15 @@ function Register({ go, onAddApplicant }) {
           </div>
         </div>
       ) : (
-        <form onSubmit={submit} className="panel p-6 md:p-8">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-5">
+        <form onSubmit={submit} className="panel p-6 md:p-9 space-y-7">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-5">
             <div className="flex items-center gap-3">
               <div className="rounded-xl bg-blue-50 p-3 text-brand-700">
                 <ClipboardList size={22} />
               </div>
               <div>
                 <h3 className="font-bold text-slate-900">Data Calon Santri Baru</h3>
-                <p className="text-xs text-slate-500">Tahap 1 · Data Diri & Pilihan Program</p>
+                <p className="text-xs text-slate-500">Tahap 1 · Data Diri & Kontak Wali</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
@@ -1073,86 +1148,92 @@ function Register({ go, onAddApplicant }) {
             </div>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2">
-            <Field
-              label="Nama Lengkap Calon Santri"
-              placeholder="Contoh: Aisyah Putri Ramadhani"
-              value={form.name}
-              onChange={update('name')}
-              required
-              hint="Sesuai akta kelahiran"
-            />
-            <Field
-              label="NIK Calon Santri"
-              placeholder="16 digit NIK"
-              value={form.nik}
-              onChange={update('nik')}
-              hint="16 digit angka"
-            />
-            <Field
-              label="Tanggal Lahir"
-              type="date"
-              value={form.birth}
-              onChange={update('birth')}
-            />
-            <Field
-              label="Jenis Kelamin"
-              options={['Laki-laki', 'Perempuan']}
-              value={form.gender}
-              onChange={update('gender')}
-            />
-            <Field
-              label="Pilihan Program"
-              options={['Tahfidz Al-Qur’an', 'Reguler', 'Bahasa Arab']}
-              value={form.program}
-              onChange={update('program')}
-              required
-            />
-            <Field
-              label="Asal Sekolah / Madrasah"
-              placeholder="Contoh: SMP Negeri 1 / MTs Al-Falah"
-              value={form.school}
-              onChange={update('school')}
-            />
-            <Field
-              label="Nomor WhatsApp Orang Tua / Wali"
-              placeholder="081234567890"
-              value={form.phone}
-              onChange={update('phone')}
-              required
-              hint="Untuk notifikasi PPDB"
-            />
-            <Field
-              label="Email Aktif Orang Tua / Wali"
-              type="email"
-              placeholder="wali.santri@email.com"
-              value={form.email}
-              onChange={update('email')}
-            />
-            <label className="block md:col-span-2">
-              <span className="mb-1.5 block text-sm font-medium text-slate-700">Alamat Lengkap Domisili</span>
-              <textarea
-                className="field min-h-24 resize-y"
-                placeholder="Nama jalan, RT/RW, Dusun, Desa/Kelurahan, Kecamatan, Kabupaten/Kota"
-                value={form.address}
-                onChange={update('address')}
+          <div>
+            <p className="mb-4 text-xs font-bold uppercase tracking-wider text-brand-700">
+              A. Identitas Calon Santri
+            </p>
+            <div className="grid gap-5 md:grid-cols-2">
+              <Field
+                label="Nama Lengkap Calon Santri"
+                placeholder="Contoh: Aisyah Putri Ramadhani"
+                value={form.name}
+                onChange={update('name')}
+                required
+                hint="Sesuai akta kelahiran"
               />
-            </label>
+              <Field
+                label="NIK Calon Santri"
+                placeholder="16 digit NIK"
+                value={form.nik}
+                onChange={update('nik')}
+                hint="16 digit angka"
+              />
+              <Field
+                label="Tanggal Lahir"
+                type="date"
+                value={form.birth}
+                onChange={update('birth')}
+              />
+              <Field
+                label="Jenis Kelamin"
+                options={['Laki-laki', 'Perempuan']}
+                value={form.gender}
+                onChange={update('gender')}
+              />
+              <div className="md:col-span-2">
+                <Field
+                  label="Asal Sekolah / Madrasah"
+                  placeholder="Contoh: SMP Negeri 1 / MTs Al-Falah"
+                  value={form.school}
+                  onChange={update('school')}
+                />
+              </div>
+            </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
+          <div className="border-t border-slate-100 pt-6">
+            <p className="mb-4 text-xs font-bold uppercase tracking-wider text-brand-700">
+              B. Kontak & Domisili Orang Tua / Wali
+            </p>
+            <div className="grid gap-5 md:grid-cols-2">
+              <Field
+                label="Nomor WhatsApp Orang Tua / Wali"
+                placeholder="081234567890"
+                value={form.phone}
+                onChange={update('phone')}
+                required
+                hint="Untuk notifikasi PPDB"
+              />
+              <Field
+                label="Email Aktif Orang Tua / Wali"
+                type="email"
+                placeholder="wali.santri@email.com"
+                value={form.email}
+                onChange={update('email')}
+              />
+              <label className="block md:col-span-2">
+                <span className="mb-1.5 block text-sm font-medium text-slate-700">Alamat Lengkap Domisili</span>
+                <textarea
+                  className="field min-h-24 resize-y"
+                  placeholder="Nama jalan, RT/RW, Dusun, Desa/Kelurahan, Kecamatan, Kabupaten/Kota"
+                  value={form.address}
+                  onChange={update('address')}
+                />
+              </label>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
             <Button variant="outline" onClick={() => go('landing')}>
               Kembali ke Web Publik
             </Button>
-            <div className="flex gap-2">
-              <Button type="submit">
-                Simpan & Lanjut Unggah Berkas <ChevronRight size={16} />
-              </Button>
-            </div>
+            <Button type="submit">
+              Simpan & Lanjut Unggah Berkas <ChevronRight size={16} />
+            </Button>
           </div>
         </form>
       )}
-    </>
+    </div>
   )
 }
 
@@ -1164,7 +1245,6 @@ function Documents({ go }) {
     photo: 'pas_foto_santri_3x4.jpg',
     kk: 'scan_kartu_keluarga.pdf',
   })
-  const [savedNotice, setSavedNotice] = useState(false)
 
   const docTypes = [
     { id: 'photo', name: 'Pas Foto Calon Santri', desc: 'Format JPG/PNG latar biru/merah, maks 2MB', required: true },
@@ -1181,7 +1261,6 @@ function Documents({ go }) {
     const file = e.target.files?.[0]
     if (file) {
       setSelected((prev) => ({ ...prev, [id]: `${file.name} (${Math.round(file.size / 1024)} KB)` }))
-      setSavedNotice(false)
     }
   }
 
@@ -1191,13 +1270,12 @@ function Documents({ go }) {
       delete copy[id]
       return copy
     })
-    setSavedNotice(false)
   }
 
   return (
     <>
       <SectionTitle
-        eyebrow="Langkah 2 dari 4"
+        eyebrow="Langkah 2 dari 3"
         title="Upload Berkas Persyaratan"
         desc="Pilih berkas dokumen persyaratan calon santri. Pada tahap prototype UI ini berkas hanya disimulasikan di browser."
       />
@@ -1280,28 +1358,13 @@ function Documents({ go }) {
             })}
           </div>
 
-          {savedNotice && (
-            <div className="mt-4 flex items-center gap-2 rounded-xl bg-emerald-50 p-3 text-xs font-semibold text-emerald-800 border border-emerald-200">
-              <CheckCircle2 size={16} className="shrink-0" />
-              Status berkas disimpan sementara di memori browser. Siap lanjut ke pembayaran.
-            </div>
-          )}
-
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
             <Button variant="outline" onClick={() => go('register')}>
               Kembali ke Formulir
             </Button>
-            <div className="flex gap-2">
-              <Button
-                variant="secondary"
-                onClick={() => setSavedNotice(true)}
-              >
-                Simpan Sementara
-              </Button>
-              <Button onClick={() => go('payment')}>
-                Lanjut ke Pembayaran <ChevronRight size={16} />
-              </Button>
-            </div>
+            <Button onClick={() => go('payment')}>
+              Lanjut ke Pembayaran <ChevronRight size={16} />
+            </Button>
           </div>
         </div>
 
@@ -1370,7 +1433,6 @@ function Payment({ go }) {
   const [selectedBank, setSelectedBank] = useState('BSI')
   const [proofFile, setProofFile] = useState(null)
   const [copied, setCopied] = useState(false)
-  const [sentNotice, setSentNotice] = useState(false)
 
   const copyAccount = (text) => {
     navigator.clipboard?.writeText?.(text)
@@ -1387,7 +1449,7 @@ function Payment({ go }) {
   return (
     <>
       <SectionTitle
-        eyebrow="Langkah 3 dari 4"
+        eyebrow="Langkah 3 dari 3"
         title="Biaya & Bukti Pembayaran Pendaftaran"
         desc="Informasi rincian biaya pendaftaran formulir dan simulasi konfirmasi bukti transfer."
       />
@@ -1525,30 +1587,13 @@ function Payment({ go }) {
             </label>
           </div>
 
-          {sentNotice && (
-            <div className="mt-4 flex items-center gap-2 rounded-xl bg-emerald-50 p-3 text-xs font-semibold text-emerald-800 border border-emerald-200">
-              <CheckCircle2 size={16} className="shrink-0" />
-              Simulasi pengiriman bukti transfer berhasil. Admin dapat memeriksa melalui modul Validasi.
-            </div>
-          )}
-
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
             <Button variant="outline" onClick={() => go('documents')}>
               Kembali ke Berkas
             </Button>
-            <div className="flex gap-2">
-              <Button
-                variant="secondary"
-                onClick={() => {
-                  setSentNotice(true)
-                }}
-              >
-                Simulasikan Upload
-              </Button>
-              <Button onClick={() => go('card')}>
-                Lanjut ke Cetak Kartu <ChevronRight size={16} />
-              </Button>
-            </div>
+            <Button onClick={() => go('home')}>
+              Selesai & Kembali ke Beranda <ChevronRight size={16} />
+            </Button>
           </div>
         </div>
 
@@ -1590,17 +1635,32 @@ function Payment({ go }) {
 }
 
 // ----------------------------------------------------
-// F06: Cetak Kartu (Portal Calon Santri)
+// F06: Cetak Kartu (Panel Panitia Admin)
 // ----------------------------------------------------
-function CardPage({ currentApplicant = INITIAL_APPLICANTS[0], go }) {
+function CardPage({ applicantsList = INITIAL_APPLICANTS, selectedCardId, onSelectCardId, go }) {
+  const currentApplicant =
+    applicantsList.find((a) => a.id === selectedCardId) || applicantsList[0] || INITIAL_APPLICANTS[0]
+
   return (
     <>
       <SectionTitle
-        eyebrow="Langkah 4 dari 4"
-        title="Kartu Tanda Pendaftaran Santri"
-        desc="Pratinjau kartu pendaftaran resmi calon santri. Gunakan tombol cetak untuk mencetak kartu menggunakan dialog print browser."
+        eyebrow="Administrasi Panitia PPDB"
+        title="Cetak Kartu Tanda Pendaftaran Santri"
+        desc="Pilih calon santri lalu cetak kartu pendaftaran resmi melalui dialog print browser."
         action={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              aria-label="Pilih calon santri untuk dicetak kartunya"
+              value={currentApplicant.id}
+              onChange={(e) => onSelectCardId?.(e.target.value)}
+              className="field w-auto min-w-[220px] cursor-pointer py-2 text-xs font-semibold"
+            >
+              {applicantsList.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.id} — {a.name}
+                </option>
+              ))}
+            </select>
             <Button onClick={() => window.print()} className="print-keep">
               <Printer size={16} /> Cetak Kartu Sekarang
             </Button>
@@ -1614,15 +1674,19 @@ function CardPage({ currentApplicant = INITIAL_APPLICANTS[0], go }) {
           {/* Card Header */}
           <div className="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-brand-900 via-brand-700 to-blue-600 px-7 py-6 text-white">
             <div className="flex items-center gap-3.5">
-              <div className="rounded-2xl bg-white/15 p-3 backdrop-blur-xs">
-                <GraduationCap size={28} />
+              <div className="rounded-2xl bg-white p-1.5 shadow-sm">
+                <img
+                  src={logoPonpes}
+                  alt="Logo Ponpes Humairah"
+                  className="h-11 w-11 object-contain"
+                />
               </div>
               <div>
                 <p className="text-[11px] font-bold tracking-[.18em] text-blue-100 uppercase">
                   PENERIMAAN SANTRI BARU (PPDB)
                 </p>
                 <h3 className="text-xl font-extrabold tracking-tight">PONDOK PESANTREN HUMAIRAH</h3>
-                <p className="text-xs text-blue-200">Jl. Pesantren No. 12, Cisarua, Bogor, Jawa Barat</p>
+                <p className="text-xs text-blue-200 max-w-md">Kp. Parakan Jati No. 1, RT 04/RW 04, Desa Susukan, Kecamatan Bojonggede, Kabupaten Bogor, Jawa Barat 16920</p>
               </div>
             </div>
             <div className="rounded-xl bg-sun px-3.5 py-2 text-center text-slate-900 shadow-xs">
@@ -1706,11 +1770,11 @@ function CardPage({ currentApplicant = INITIAL_APPLICANTS[0], go }) {
         <div className="mt-5 text-center text-xs text-slate-400 no-print">
           <p>Format cetak didukung penuh oleh browser printer (A4 / F4). Data pada kartu ini adalah data simulasi prototype.</p>
           <div className="mt-3 flex justify-center gap-3">
-            <Button variant="outline" onClick={() => go('landing')}>
-              Selesai & Ke Web Publik
+            <Button variant="outline" onClick={() => go('applicants')}>
+              Kembali ke Data Pendaftar
             </Button>
-            <Button variant="secondary" onClick={() => go('login')}>
-              Masuk ke Area Panitia
+            <Button variant="secondary" onClick={() => go('dashboard')}>
+              Kembali ke Dashboard Admin
             </Button>
           </div>
         </div>
@@ -2489,7 +2553,7 @@ function HomeDashboard({ go }) {
               Alur Pendaftaran Santri Baru 2026/2027
             </h3>
             <p className="mt-3 max-w-xl text-sm leading-6 text-slate-500">
-              Ikuti 4 langkah pendaftaran mudah di bawah ini. Anda dapat menyimpan data formulir, memilih dokumen berkas, mengonfirmasi transfer biaya formulir, hingga mencetak kartu tanda peserta.
+              Ikuti 3 langkah pendaftaran mudah di bawah ini: isi formulir biodata, unggah dokumen berkas, dan konfirmasi pembayaran. Kartu tanda peserta resmi akan diterbitkan oleh Panitia PPDB setelah verifikasi.
             </p>
           </div>
 
@@ -2507,16 +2571,15 @@ function HomeDashboard({ go }) {
           </div>
         </div>
 
-        {/* 4 Steps Card */}
+        {/* 3 Steps Card */}
         <div className="panel p-6">
-          <h3 className="font-bold text-slate-900">4 Langkah Calon Santri</h3>
+          <h3 className="font-bold text-slate-900">3 Langkah Calon Santri</h3>
           <p className="text-xs text-slate-400 mt-0.5">Klik langkah untuk membuka modul</p>
           <div className="mt-4 space-y-2.5">
             {[
               ['01', 'Form Pendaftaran', 'Pengisian biodata diri calon santri', 'register'],
               ['02', 'Upload Berkas', 'Pas foto, KK, Akta kelahiran, Ijazah', 'documents'],
               ['03', 'Biaya & Pembayaran', 'Transfer formulir & upload bukti transfer', 'payment'],
-              ['04', 'Cetak Kartu Santri', 'Cetak kartu bukti peserta PPDB resmi', 'card'],
             ].map(([n, title, desc, target]) => (
               <button
                 key={n}
@@ -2534,6 +2597,9 @@ function HomeDashboard({ go }) {
               </button>
             ))}
           </div>
+          <p className="mt-4 rounded-xl bg-slate-50 p-3 text-[11px] leading-relaxed text-slate-500 border border-slate-100">
+            Kartu tanda peserta santri akan dicetak &amp; diterbitkan oleh Panitia PPDB setelah berkas dan pembayaran diverifikasi.
+          </p>
         </div>
       </div>
 
@@ -2549,13 +2615,17 @@ function HomeDashboard({ go }) {
 // ----------------------------------------------------
 // Main App Component with Clean Mode Separation
 // ----------------------------------------------------
+const ADMIN_PAGES = ['dashboard', 'applicants', 'validation', 'card', 'whatsapp', 'reports']
+
 export default function App() {
-  const [page, setPage] = useState('home')
+  const [page, setPage] = useState('landing')
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [search, setSearch] = useState('')
   const [showNotifications, setShowNotifications] = useState(false)
   const [applicantsList, setApplicantsList] = useState(INITIAL_APPLICANTS)
   const [selectedApplicantForDetail, setSelectedApplicantForDetail] = useState(null)
+  const [selectedCardId, setSelectedCardId] = useState(INITIAL_APPLICANTS[0].id)
   const [showGuideModal, setShowGuideModal] = useState(false)
   const [showPrivacyModal, setShowPrivacyModal] = useState(false)
 
@@ -2575,14 +2645,26 @@ export default function App() {
   }, [])
 
   const go = (p) => {
-    setPage(p)
+    if (ADMIN_PAGES.includes(p) && !isAdminAuthenticated) {
+      setPage('login')
+    } else {
+      setPage(p)
+    }
+    setMobileOpen(false)
+    setShowNotifications(false)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handleAdminLogout = () => {
+    setIsAdminAuthenticated(false)
+    setPage('landing')
     setMobileOpen(false)
     setShowNotifications(false)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   // Determine current active mode
-  const isAdminMode = ['dashboard', 'applicants', 'validation', 'whatsapp', 'reports'].includes(page)
+  const isAdminMode = ADMIN_PAGES.includes(page)
 
   const activeNavList = isAdminMode ? adminNav : santriNav
   const activeGroup = activeNavList.find((g) => g.items.some((i) => i[1] === page))?.group || (isAdminMode ? 'PANEL PANITIA' : 'PORTAL SANTRI')
@@ -2609,13 +2691,14 @@ export default function App() {
   // ==========================================================
   // MODE 2: DEDICATED ADMIN LOGIN PAGE (Standalone Screen)
   // ==========================================================
-  if (page === 'login') {
+  if (page === 'login' || (isAdminMode && !isAdminAuthenticated)) {
     return (
       <Login
         go={go}
         onLoginSuccess={() => {
-          alert('Login Berhasil: Selamat datang di Panel Administrasi Panitia PPDB.')
-          go('dashboard')
+          setIsAdminAuthenticated(true)
+          setPage('dashboard')
+          window.scrollTo({ top: 0, behavior: 'smooth' })
         }}
       />
     )
@@ -2636,7 +2719,9 @@ export default function App() {
       case 'card':
         return (
           <CardPage
-            currentApplicant={selectedApplicantForDetail || applicantsList[0]}
+            applicantsList={applicantsList}
+            selectedCardId={selectedCardId}
+            onSelectCardId={setSelectedCardId}
             go={go}
           />
         )
@@ -2683,22 +2768,23 @@ export default function App() {
         }`}
       >
         {/* Brand Header */}
-        <div className="flex h-[76px] items-center gap-3 border-b border-slate-100 px-6">
-          <div className="brand-mark">
-            <GraduationCap size={22} />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="font-extrabold tracking-tight text-slate-900 leading-tight">
-              humairah<span className="text-brand-700">.</span>
-            </p>
-            <p className="text-[10px] font-bold uppercase tracking-[.18em] text-slate-400">
-              {isAdminMode ? 'PANEL PANITIA' : 'PORTAL SANTRI'}
-            </p>
-          </div>
+        <div className="flex h-[76px] items-center justify-between gap-2 border-b border-slate-100 px-4">
+          <button
+            type="button"
+            onClick={() => go(isAdminMode ? 'dashboard' : 'home')}
+            aria-label="Logo Yayasan Humaira - Ponpes Humairah"
+            className="flex min-w-0 flex-1 items-center justify-start lg:justify-center py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-lg"
+          >
+            <img
+              src={logoBanner}
+              alt="Logo Yayasan Humaira - Ponpes Humairah"
+              className="max-h-12 w-full max-w-[195px] lg:max-w-[224px] object-contain"
+            />
+          </button>
           <button
             onClick={() => setMobileOpen(false)}
             aria-label="Tutup menu navigasi"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 lg:hidden"
+            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 lg:hidden shrink-0"
           >
             <X size={18} />
           </button>
@@ -2769,41 +2855,23 @@ export default function App() {
           ))}
         </nav>
 
-        {/* Bottom Sidebar Action */}
-        <div className="p-4 border-t border-slate-100 space-y-2">
-          {isAdminMode ? (
-            <div className="space-y-2">
-              <button
-                onClick={() => {
-                  alert('Sesi panitia diakhiri. Kembali ke portal calon santri.')
-                  go('home')
-                }}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50/70 px-3 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100 transition"
-              >
-                <LogOut size={14} /> Keluar dari Panel Admin
-              </button>
-              <button
-                onClick={() => go('landing')}
-                className="flex w-full items-center justify-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-brand-700 py-1"
-              >
-                <Globe size={13} /> Buka Web Publik
-              </button>
-            </div>
-          ) : (
-            <div className="space-y-2.5">
-              <div className="rounded-xl bg-slate-50 p-3 border border-slate-100 text-xs text-slate-500">
-                <p className="font-bold text-slate-700">Area Petugas Panitia?</p>
-                <p className="text-[11px] text-slate-400 mt-0.5">Khusus login panitia verifikator PPDB.</p>
-              </div>
-              <button
-                onClick={() => go('login')}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-brand-700 hover:bg-blue-50 hover:border-brand-300 transition shadow-xs"
-              >
-                <Lock size={14} /> Login Panitia Admin PPDB
-              </button>
-            </div>
-          )}
-        </div>
+        {/* Bottom Sidebar Action (Khusus Panel Admin) */}
+        {isAdminMode && (
+          <div className="p-4 border-t border-slate-100 space-y-2">
+            <button
+              onClick={handleAdminLogout}
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50/70 px-3 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100 transition"
+            >
+              <LogOut size={14} /> Keluar dari Panel Admin
+            </button>
+            <button
+              onClick={() => go('landing')}
+              className="flex w-full items-center justify-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-brand-700 py-1"
+            >
+              <Globe size={13} /> Buka Web Publik
+            </button>
+          </div>
+        )}
       </aside>
 
       {/* Backdrop Gelap untuk Mobile */}
@@ -2816,7 +2884,7 @@ export default function App() {
       )}
 
       {/* Main Content Area */}
-      <div className="min-h-screen lg:pl-[270px]">
+      <div className="flex min-h-screen flex-col lg:pl-[270px]">
         {/* Topbar / Header Navbar */}
         <header className="sticky top-0 z-20 flex h-[76px] items-center justify-between border-b border-slate-200/80 bg-white/95 px-4 backdrop-blur-md md:px-8">
           {/* Sisi Kiri: Menu Hamburger & Breadcrumb */}
@@ -2950,10 +3018,7 @@ export default function App() {
             {isAdminMode ? (
               <div className="flex items-center gap-2">
                 <button
-                  onClick={() => {
-                    alert('Sesi admin panitia diakhiri.')
-                    go('home')
-                  }}
+                  onClick={handleAdminLogout}
                   title="Logout dari Panel Panitia"
                   className="flex items-center gap-2 rounded-xl p-1.5 pr-2.5 hover:bg-rose-50 border border-transparent hover:border-rose-200 transition text-rose-700"
                 >
@@ -2976,67 +3041,9 @@ export default function App() {
         </header>
 
         {/* Page Content Rendering */}
-        <main className="mx-auto max-w-[1500px] px-4 py-7 md:px-8 md:py-9">
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-7 md:px-8 md:py-9">
           {view()}
         </main>
-
-        {/* Footer Portal (F13) */}
-        <footer className="border-t border-slate-200/80 bg-white/80 px-5 py-6 md:px-8">
-          <div className="mx-auto flex max-w-[1500px] flex-col justify-between gap-4 text-xs text-slate-500 md:flex-row md:items-center">
-            <div className="flex items-center gap-3">
-              <div className="brand-mark !h-7 !w-7 !rounded-lg">
-                <GraduationCap size={15} />
-              </div>
-              <div>
-                <p className="font-bold text-slate-800">Pondok Pesantren Humairah</p>
-                <p className="text-[11px] text-slate-400">
-                  © 2026 PPDB Online · {isAdminMode ? 'Panel Panitia Internal' : 'Portal Calon Santri'}
-                </p>
-              </div>
-            </div>
-
-            {/* Navigation Links in Footer */}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
-              <button onClick={() => go('landing')} className="hover:text-brand-700 font-semibold text-brand-700 transition flex items-center gap-1">
-                <Globe size={12} /> Web Publik
-              </button>
-              {isAdminMode ? (
-                <>
-                  <button onClick={() => go('dashboard')} className="hover:text-brand-700 transition">Dashboard Panitia</button>
-                  <button onClick={() => go('applicants')} className="hover:text-brand-700 transition">Data Pendaftar</button>
-                  <button onClick={() => go('validation')} className="hover:text-brand-700 transition">Validasi</button>
-                  <button onClick={() => go('reports')} className="hover:text-brand-700 transition">Laporan</button>
-                </>
-              ) : (
-                <>
-                  <button onClick={() => go('register')} className="hover:text-brand-700 transition">Form Pendaftaran</button>
-                  <button onClick={() => go('documents')} className="hover:text-brand-700 transition">Upload Berkas</button>
-                  <button onClick={() => go('payment')} className="hover:text-brand-700 transition">Pembayaran</button>
-                  <button onClick={() => go('card')} className="hover:text-brand-700 transition">Cetak Kartu</button>
-                </>
-              )}
-            </div>
-
-            {/* Information Modals */}
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                onClick={() => setShowGuideModal(true)}
-                className="inline-flex items-center gap-1 font-semibold text-brand-700 hover:underline"
-              >
-                <CircleHelp size={13} /> Panduan Alur
-              </button>
-              <button
-                onClick={() => setShowPrivacyModal(true)}
-                className="hover:text-slate-800 transition"
-              >
-                Kebijakan Privasi
-              </button>
-              <span className="rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-bold text-brand-700">
-                SOT v0.1.0
-              </span>
-            </div>
-          </div>
-        </footer>
       </div>
 
       {/* Applicant Detail Modal (Aksi Detail Simulasi) */}
@@ -3102,6 +3109,7 @@ export default function App() {
               <Button
                 variant="outline"
                 onClick={() => {
+                  setSelectedCardId(selectedApplicantForDetail.id)
                   setSelectedApplicantForDetail(null)
                   go('card')
                 }}

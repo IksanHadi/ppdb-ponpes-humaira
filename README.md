@@ -11,7 +11,7 @@ Dokumen sumber kebenaran: [`SOT.md`](file:///e:/FILE%20HADI/PPDB-Humairah-Fronte
 | ID | Modul | Deskripsi & Perilaku Prototipe |
 |---|---|---|
 | **F01** | **Navbar** | Sidebar desktop & drawer mobile responsif, breadcrumbs dinamis, pencarian modul/menu instan, notifikasi popover, profil admin demo, dan penutup tombol ESC. |
-| **F02** | **Landing Page PPDB** | Hero gradasi biru dengan aksen kuning, informasi periode Gelombang 1, kartu 3 program pendidikan (Tahfidz, Reguler, Bahasa Arab) dengan kuota, ringkasan 4 langkah pendaftaran, dan CTA langsung. |
+| **F02** | **Landing Page PPDB** | Hero gradasi biru dengan aksen kuning, informasi periode Gelombang 1 & ringkasan 3 program unggulan, alur 4 langkah pendaftaran, rincian biaya & syarat, keunggulan pondok, dan CTA langsung. |
 | **F03** | **Form Pendaftaran** | Formulir biodata calon santri (nama, NIK, tanggal lahir, jenis kelamin, program, kontak WhatsApp wali, email, alamat). Simpan formulir secara reaktif menambahkan calon santri ke state daftar pendaftar. |
 | **F04** | **Upload Berkas** | Pemilih file lokal untuk 4 dokumen (Pas Foto, KK, Akta, Ijazah), tampilan nama & ukuran file terpilih, indikator persentase kelengkapan dinamis, tips unggah, dan tombol lanjut. |
 | **F05** | **Form Pembayaran** | Rincian tagihan (formulir Rp100.000 + administrasi Rp50.000 = total Rp150.000), pilihan metode Transfer Bank (BSI, Mandiri, BRI dengan fitur salin rekening) & E-Wallet / QRIS demo, serta pemilih file bukti transfer. |
