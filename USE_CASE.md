@@ -12,7 +12,7 @@ Berdasarkan peran pada [`SOT.md`](SOT.md) §3 serta kebutuhan pemantauan pimpina
 
 | Kode | Aktor | Peran & Hak Akses dalam Prototype |
 |---|---|---|
-| **A1** | **Pengunjung** | Mengakses Web Publik / Landing Page (`PublicLandingPage`) untuk melihat profil pondok, gelombang pendaftaran, program pendidikan, alur PPDB, rincian biaya, syarat berkas, dan keunggulan pondok. |
+| **A1** | **Pengunjung** | Mengakses Web Publik / Landing Page (`PublicLandingPage`) untuk melihat profil pondok, gelombang pendaftaran, program pendidikan, alur PPDB, rincian biaya, syarat berkas, dan keunggulan <!-- pondok -->. |
 | **A2** | **Calon Santri / Orang Tua (Wali)** | Mengakses Portal Calon Santri (`HomeDashboard`) untuk mengikuti 4 langkah pendaftaran mandiri: mengisi formulir biodata, memilih berkas persyaratan, memilih metode & mengonfirmasi pembayaran, melihat/mencetak kartu pendaftaran, serta membuka panduan/kebijakan privasi. |
 | **A3** | **Admin Panitia PPDB** | Melakukan login simulasi ke Panel Panitia (`ADMIN HUMAIRA`) untuk memantau metrik dashboard, mengelola/mencari data pendaftar, memvalidasi berkas dan pembayaran, menyimulasikan pengiriman pesan WhatsApp Gateway, serta melihat/mencetak laporan rekapitulasi. |
 | **A4** | **Kepala Sekolah** | Pihak pimpinan pesantren yang melakukan login ke panel manajemen untuk memantau statistik KPI pada Dashboard Admin, meninjau daftar & detail pendaftar, serta melihat/mencetak Laporan Rekapitulasi PPDB (pada tahap prototype front-end ini menggunakan portal panel yang sama dengan Admin karena pemisahan *role-based access control*/RBAC belum dibuat sesuai `SOT.md` §8). |
@@ -188,7 +188,7 @@ flowchart LR
   5. Pengguna mengklik **Lanjut ke Cetak Kartu** untuk menuju `UC-06`.
 - **Alur Alternatif:**
   - *A1 — Metode E-Wallet / QRIS:* Pengguna memilih tab **E-Wallet / QRIS**, sistem menampilkan kode QRIS simulasi beserta daftar e-wallet yang didukung.
-- **Pasca-kondisi:** Bukti pembayaran dipilih secara lokal (tanpa integrasi payment gateway perbankan) dan pengguna lanjut ke modul Cetak Kartu (`UC-06`).
+- **Pasca-kondisi:** Bukti pembayaran dipilih secara lokal (tanpa integrasi payment gateway perbankan) dan pengguna lanjut ke modul Cetak Kartu (`UC-06`).//////////////////
 
 ---
 

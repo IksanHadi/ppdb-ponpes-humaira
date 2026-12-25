@@ -1,0 +1,1176 @@
+{
+  "info": {
+    "_postman_id": "a7b4f901-8c3e-4d5a-9b1f-2026ppdbhumairah",
+    "name": "PPDB Ponpes Humairah — Backend REST API v1",
+    "description": "Koleksi Postman lengkap untuk seluruh endpoint Backend REST API Sistem Informasi PPDB Pondok Pesantren Humairah (Phase 1–6).\n\nCara pakai:\n1. Pastikan MySQL aktif, jalankan `npm run seed` dan `npm run dev` di folder `backend/`.\n2. Jalankan request `Login Admin Panitia` atau `Login Kepala Sekolah` — token JWT otomatis tersimpan ke collection variable `adminToken` / `kepsekToken`.\n3. Jalankan `Daftar Calon Santri Baru` untuk otomatis mengisi `registrationNo` dan `applicantId` terbaru.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "adminToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "kepsekToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "registrationNo",
+      "value": "HM-2026-0018",
+      "type": "string"
+    },
+    {
+      "key": "applicantId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Health & Public Info",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Memeriksa status layanan Express dan konektivitas MySQL pool."
+          }
+        },
+        {
+          "name": "Public Info (Web Publik & Footer)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/public/info",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "info"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Program Pendidikan Aktif",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/programs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "programs"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Rekening Bank & QRIS Aktif",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/bank-accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bank-accounts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Test 404 Not Found Handler",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/route-tidak-ada",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "route-tidak-ada"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Authentication (F07)",
+      "item": [
+        {
+          "name": "Login Admin Panitia (Auto-save adminToken)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (pm.response.code === 200 && res?.data?.access_token) {",
+                  "  pm.collectionVariables.set('adminToken', res.data.access_token);",
+                  "  console.log('adminToken tersimpan otomatis.');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@gmail.com\",\n  \"password\": \"hm123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login Kepala Sekolah (Auto-save kepsekToken)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (pm.response.code === 200 && res?.data?.access_token) {",
+                  "  pm.collectionVariables.set('kepsekToken', res.data.access_token);",
+                  "  console.log('kepsekToken tersimpan otomatis.');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"kepsek@gmail.com\",\n  \"password\": \"kepsek123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Profil User Aktif (Me)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Logout (Revoke Token)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Alur Calon Santri (F03, F04, F05)",
+      "item": [
+        {
+          "name": "Daftar Calon Santri Baru (F03)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (pm.response.code === 201 && res?.data?.registration_no) {",
+                  "  pm.collectionVariables.set('registrationNo', res.data.registration_no);",
+                  "  pm.collectionVariables.set('applicantId', String(res.data.applicant_id));",
+                  "  console.log('registrationNo & applicantId tersimpan:', res.data.registration_no, res.data.applicant_id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Zaidan Al-Farizi\",\n  \"nik_number\": \"3201234567890009\",\n  \"birth_date\": \"2013-09-12\",\n  \"gender_type\": \"Laki-laki\",\n  \"program_code\": \"REGULER\",\n  \"origin_school\": \"SMP Negeri 2 Bojonggede\",\n  \"guardian_phone\": \"081299887766\",\n  \"guardian_email\": \"wali.zaidan@email.com\",\n  \"domicile_address\": \"Desa Susukan, Kec. Bojonggede, Kab. Bogor\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/applicants",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "applicants"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cek Status Progres Pendaftaran",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/applicants/status/{{registrationNo}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "applicants",
+                "status",
+                "{{registrationNo}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Berkas Persyaratan Calon Santri",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/applicants/{{registrationNo}}/documents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "applicants",
+                "{{registrationNo}}",
+                "documents"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Upload Berkas Persyaratan (F04 - Multipart)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "doc_category",
+                  "value": "akta",
+                  "description": "Pilihan: photo | kk | akta | ijazah",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "description": "Pilih file JPG, JPEG, PNG, atau PDF (maks. 2 MB)",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/applicants/{{registrationNo}}/documents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "applicants",
+                "{{registrationNo}}",
+                "documents"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Hapus Berkas Persyaratan (Belum Terverifikasi)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/applicants/{{registrationNo}}/documents/akta",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "applicants",
+                "{{registrationNo}}",
+                "documents",
+                "akta"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Info Tagihan & Pembayaran",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/applicants/{{registrationNo}}/payment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "applicants",
+                "{{registrationNo}}",
+                "payment"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Upload Bukti Pembayaran (F05 - Multipart)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "payment_method",
+                  "value": "Transfer Bank",
+                  "description": "Pilihan: Transfer Bank | E-Wallet / QRIS",
+                  "type": "text"
+                },
+                {
+                  "key": "bank_code",
+                  "value": "BSI",
+                  "description": "Pilihan: BSI | MANDIRI | BRI | QRIS",
+                  "type": "text"
+                },
+                {
+                  "key": "reference_code",
+                  "value": "TRX-20261022-99",
+                  "type": "text"
+                },
+                {
+                  "key": "proof_file",
+                  "description": "Pilih file bukti transfer JPG, JPEG, PNG, atau PDF (maks. 2 MB)",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/applicants/{{registrationNo}}/payment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "applicants",
+                "{{registrationNo}}",
+                "payment"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Dashboard Panitia (F08 & F01)",
+      "item": [
+        {
+          "name": "Dashboard Summary (KPI, Tren 7 Hari, Distribusi)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dashboard/summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dashboard",
+                "summary"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Dashboard Notifications (Antrean Topbar)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dashboard/notifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dashboard",
+                "notifications"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Panel Panitia: Data Pendaftar & Kartu (F09 & F06)",
+      "item": [
+        {
+          "name": "List Semua Pendaftar (Filter & Pagination)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/applicants?page=1&limit=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "applicants"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "Aisyah",
+                  "disabled": true
+                },
+                {
+                  "key": "document_state",
+                  "value": "Menunggu",
+                  "description": "Menunggu | Terverifikasi | Perlu revisi",
+                  "disabled": true
+                },
+                {
+                  "key": "payment_state",
+                  "value": "Lunas",
+                  "description": "Menunggu | Lunas",
+                  "disabled": true
+                },
+                {
+                  "key": "program_code",
+                  "value": "TAHFIDZ",
+                  "description": "TAHFIDZ | REGULER | BAHASA_ARAB",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Export Data Pendaftar ke CSV",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/applicants/export",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "applicants",
+                "export"
+              ],
+              "query": [
+                {
+                  "key": "program_code",
+                  "value": "TAHFIDZ",
+                  "disabled": true
+                },
+                {
+                  "key": "document_state",
+                  "value": "Terverifikasi",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail 1 Calon Santri (Berkas, Bayar & Histori)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/applicants/{{applicantId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "applicants",
+                "{{applicantId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Biodata / Program Calon Santri (Admin Only)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"origin_school\": \"SMP IT Harapan Bangsa\",\n  \"program_code\": \"TAHFIDZ\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/applicants/{{applicantId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "applicants",
+                "{{applicantId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Data Cetak Kartu Tanda Santri (Admin Only - F06)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/applicants/{{applicantId}}/card",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "applicants",
+                "{{applicantId}}",
+                "card"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Hapus Data Calon Santri (Admin Only - Cascade)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/applicants/{{applicantId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "applicants",
+                "{{applicantId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - Validasi Berkas & Pembayaran (F10)",
+      "item": [
+        {
+          "name": "Antrean Validasi Berkas (Admin Only)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/validations?scope=Berkas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "validations"
+              ],
+              "query": [
+                {
+                  "key": "scope",
+                  "value": "Berkas"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Antrean Validasi Pembayaran (Admin Only)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/validations?scope=Pembayaran",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "validations"
+              ],
+              "query": [
+                {
+                  "key": "scope",
+                  "value": "Pembayaran"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Proses Validasi Berkas (Approve / Reject)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"target_scope\": \"Berkas\",\n  \"decision\": \"approve\",\n  \"action_note\": \"Seluruh dokumen wajib terbaca jelas dan sesuai NIK.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/validations/{{applicantId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "validations",
+                "{{applicantId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Proses Validasi Pembayaran (Approve / Reject)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"target_scope\": \"Pembayaran\",\n  \"decision\": \"approve\",\n  \"action_note\": \"Transfer Rp150.000 terkonfirmasi pada mutasi bank.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/validations/{{applicantId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "validations",
+                "{{applicantId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Riwayat Validasi Calon Santri (Admin & Kepsek)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/validations/{{applicantId}}/histories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "validations",
+                "{{applicantId}}",
+                "histories"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 - WhatsApp Gateway, Laporan & Pengaturan (F11 & F12)",
+      "item": [
+        {
+          "name": "List Template WhatsApp (Admin Only)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/whatsapp/templates",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "whatsapp",
+                "templates"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Kirim Pesan WhatsApp via Fonnte (Admin Only)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"applicant_id\": 1,\n  \"recipient_name\": \"Aisyah Putri Ramadhani\",\n  \"recipient_phone\": \"6281234567890\",\n  \"template_code\": \"registration\",\n  \"message_body\": \"Assalamu'alaikum, pendaftaran PPDB Ponpes Humairah calon santri Aisyah Putri Ramadhani telah kami terima. Nomor pendaftaran: HM-2026-0018.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/whatsapp/send",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "whatsapp",
+                "send"
+              ]
+            },
+            "description": "Ganti `recipient_phone` dengan nomor WhatsApp tujuan Anda untuk menguji pengiriman nyata melalui Fonnte."
+          }
+        },
+        {
+          "name": "Riwayat Log Pengiriman WhatsApp (Admin Only)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/whatsapp/logs?page=1&limit=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "whatsapp",
+                "logs"
+              ],
+              "query": [
+                {
+                  "key": "delivery_state",
+                  "value": "Terkirim",
+                  "description": "Terkirim | Menunggu | Gagal",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Laporan Rekapitulasi PPDB (Admin & Kepsek)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reports/summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reports",
+                "summary"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Pengaturan PPDB (Admin Only)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"active_wave_name\": \"Gelombang 1\",\n  \"active_wave_period\": \"1 Oktober - 30 November 2026\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/settings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "settings"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 - Midtrans Payment Gateway (Snap & Webhook)",
+      "item": [
+        {
+          "name": "Get Konfigurasi Publik Midtrans (Client Key & Snap URL)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/public/midtrans-config",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "midtrans-config"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buat Transaksi Midtrans Snap Token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/applicants/{{registrationNo}}/payment/midtrans/snap",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "applicants",
+                "{{registrationNo}}",
+                "payment",
+                "midtrans",
+                "snap"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Sinkronisasi Status Pembayaran Midtrans",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/applicants/{{registrationNo}}/payment/midtrans/sync",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "applicants",
+                "{{registrationNo}}",
+                "payment",
+                "midtrans",
+                "sync"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Simulasi Webhook Midtrans (Perlu signature_key SHA-512)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_id\": \"PPDB-HM-2026-0018-1700000000000\",\n  \"status_code\": \"200\",\n  \"gross_amount\": \"150000.00\",\n  \"transaction_id\": \"midtrans-trx-demo-001\",\n  \"payment_type\": \"qris\",\n  \"transaction_status\": \"settlement\",\n  \"fraud_status\": \"accept\",\n  \"signature_key\": \"ISI_DENGAN_SHA512_ORDERID_STATUSCODE_GROSSAMOUNT_SERVERKEY\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/webhooks/midtrans",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "webhooks",
+                "midtrans"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
